@@ -139,9 +139,9 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/sitemap.xml" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                <a href="/sitemap.xml" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
                   XML Sitemap
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
