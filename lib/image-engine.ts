@@ -79,12 +79,36 @@ export function isHeicLikeFile(file: Blob): boolean {
   return false;
 }
 
+const STANDARD_WEB_MIMES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "image/svg+xml",
+  "image/avif",
+  "image/bmp",
+  "image/x-icon",
+]);
+
+async function hasHeicFtypHeader(file: Blob): Promise<boolean> {
+  if (file.size < 12) return false;
+  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const box = String.fromCharCode(header[4], header[5], header[6], header[7]);
+  if (box !== "ftyp") return false;
+  const brand = String.fromCharCode(header[8], header[9], header[10], header[11]).trim();
+  return ["heic", "heix", "hevc", "hevx", "mif1", "msf1"].includes(brand);
+}
+
 export async function decodeHeicBlobIfNeeded(file: Blob): Promise<{ blob: Blob; wasHeic: boolean }> {
   if (typeof window === "undefined") return { blob: file, wasHeic: false };
+  const mime = (file.type || "").toLowerCase();
   const namedHeic = isHeicLikeFile(file);
-  const { isHeic, heicTo } = await import("heic-to/next");
-  const detectedHeic = namedHeic || (file instanceof File ? await isHeic(file).catch(() => false) : false);
+  if (!namedHeic && STANDARD_WEB_MIMES.has(mime)) {
+    return { blob: file, wasHeic: false };
+  }
+  const detectedHeic = namedHeic || (await hasHeicFtypHeader(file).catch(() => false));
   if (!detectedHeic) return { blob: file, wasHeic: false };
+  const { heicTo } = await import("heic-to/next");
   const decoded = await heicTo({ blob: file, type: "image/png" });
   return { blob: decoded, wasHeic: true };
 }
