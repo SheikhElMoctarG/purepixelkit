@@ -9,6 +9,8 @@ import {
   type ProcessedImage,
 } from "@/lib/image-engine";
 import { revokeProcessedUrls } from "@/lib/download";
+import { CustomSelect } from "./CustomSelect";
+import { COMPRESSION_MODE_OPTIONS, COMPRESS_FORMAT_OPTIONS } from "@/lib/select-options";
 import { Dropzone } from "./Dropzone";
 import { ProcessedResultsList } from "./ProcessedResultsList";
 
@@ -135,15 +137,13 @@ export function CompressWorkbench({
             <label htmlFor={modeId} className="block text-xs font-semibold text-[var(--text)]">
               Compression Mode
             </label>
-            <select
+            <CustomSelect
               id={modeId}
+              name="compression-mode"
               value={mode}
-              onChange={(e) => setMode(e.target.value as "target" | "quality")}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-            >
-              <option value="target">Exact Target KB Limit</option>
-              <option value="quality">Manual Quality Slider</option>
-            </select>
+              onChange={(val) => setMode(val as "target" | "quality")}
+              options={COMPRESSION_MODE_OPTIONS}
+            />
           </div>
 
           {mode === "target" ? (
@@ -182,18 +182,13 @@ export function CompressWorkbench({
             <label htmlFor={formatId} className="block text-xs font-semibold text-[var(--text)]">
               Output Format
             </label>
-            <select
+            <CustomSelect
               id={formatId}
+              name="compress-output-format"
               value={outputFormat}
-              onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-            >
-              <option value="image/webp">WebP (Smallest for Web)</option>
-              <option value="image/jpeg">JPEG (.jpg — Portals)</option>
-              <option value="image/png">PNG (Lossless Alpha)</option>
-              <option value="image/avif">AVIF (Next-Gen)</option>
-              <option value="original">Keep Original Format</option>
-            </select>
+              onChange={(val) => setOutputFormat(val as OutputFormat)}
+              options={COMPRESS_FORMAT_OPTIONS}
+            />
           </div>
 
           <div className="space-y-1.5">

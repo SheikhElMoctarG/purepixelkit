@@ -11,6 +11,8 @@ import {
   type ProcessedImage,
 } from "@/lib/image-engine";
 import { triggerDownload } from "@/lib/download";
+import { CustomSelect } from "./CustomSelect";
+import { METADATA_EXPORT_OPTIONS } from "@/lib/select-options";
 import { Dropzone } from "./Dropzone";
 
 export function MetadataWorkbench() {
@@ -61,17 +63,15 @@ export function MetadataWorkbench() {
             Re-encodes pure pixels onto a fresh canvas to permanently purge EXIF, GPS & XMP blocks.
           </p>
         </div>
-        <select
-          aria-label="Clean export image format"
-          value={outputFormat}
-          onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
-          className="min-h-10 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-        >
-          <option value="original">Keep Original Format</option>
-          <option value="image/jpeg">Export Clean JPEG</option>
-          <option value="image/png">Export Clean PNG</option>
-          <option value="image/webp">Export Clean WebP</option>
-        </select>
+        <div className="w-full sm:w-64">
+          <CustomSelect
+            name="metadata-export-format"
+            ariaLabel="Clean export image format"
+            value={outputFormat}
+            onChange={(val) => setOutputFormat(val as OutputFormat)}
+            options={METADATA_EXPORT_OPTIONS}
+          />
+        </div>
       </div>
 
       <Dropzone

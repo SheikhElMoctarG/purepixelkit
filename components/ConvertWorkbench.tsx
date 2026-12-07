@@ -9,6 +9,8 @@ import {
   type ProcessedImage,
 } from "@/lib/image-engine";
 import { revokeProcessedUrls } from "@/lib/download";
+import { CustomSelect } from "./CustomSelect";
+import { CONVERT_FORMAT_OPTIONS, SVG_SCALE_OPTIONS } from "@/lib/select-options";
 import { Dropzone } from "./Dropzone";
 import { ProcessedResultsList } from "./ProcessedResultsList";
 
@@ -129,17 +131,13 @@ export function ConvertWorkbench({
             <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
               Convert To
             </label>
-            <select
+            <CustomSelect
               id={fmtId}
+              name="convert-target-format"
               value={targetFormat}
-              onChange={(e) => setTargetFormat(e.target.value as OutputFormat)}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-            >
-              <option value="image/png">PNG (Lossless + Alpha)</option>
-              <option value="image/jpeg">JPG / JPEG (Universal)</option>
-              <option value="image/webp">WebP (Fast Web SEO)</option>
-              <option value="image/avif">AVIF (Ultra Compact)</option>
-            </select>
+              onChange={(val) => setTargetFormat(val as OutputFormat)}
+              options={CONVERT_FORMAT_OPTIONS}
+            />
           </div>
 
           <div className="space-y-1.5">
@@ -178,17 +176,13 @@ export function ConvertWorkbench({
             <label htmlFor={scaleId} className="block text-xs font-semibold text-[var(--text)]">
               SVG Raster Scale
             </label>
-            <select
+            <CustomSelect
               id={scaleId}
-              value={svgScale}
-              onChange={(e) => setSvgScale(Number(e.target.value))}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-            >
-              <option value={1}>1× Native SVG Size</option>
-              <option value={2}>2× Retina PNG/WebP</option>
-              <option value={3}>3× High-DPI</option>
-              <option value={4}>4× Ultra Sharp</option>
-            </select>
+              name="svg-raster-scale"
+              value={String(svgScale)}
+              onChange={(val) => setSvgScale(Number(val))}
+              options={SVG_SCALE_OPTIONS}
+            />
           </div>
         </div>
       </section>

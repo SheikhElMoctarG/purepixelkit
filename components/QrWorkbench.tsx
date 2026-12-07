@@ -5,6 +5,8 @@ import QRCode from "qrcode";
 import { AlertTriangle, CheckCircle2, Download } from "lucide-react";
 import { calculateContrastRatio } from "@/lib/color-tools";
 import { triggerDownload } from "@/lib/download";
+import { CustomSelect } from "./CustomSelect";
+import { QR_CONTENT_OPTIONS, QR_EC_OPTIONS } from "@/lib/select-options";
 
 export function QrWorkbench() {
   const [payloadType, setPayloadType] = useState<"url" | "wifi" | "email">("url");
@@ -93,33 +95,26 @@ export function QrWorkbench() {
             <label htmlFor={typeId} className="block text-xs font-semibold text-[var(--text)]">
               Content Type
             </label>
-            <select
+            <CustomSelect
               id={typeId}
+              name="qr-content-type"
               value={payloadType}
-              onChange={(e) => setPayloadType(e.target.value as "url" | "wifi" | "email")}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm"
-            >
-              <option value="url">Website URL or Plain Text</option>
-              <option value="wifi">Wi-Fi Network Credentials</option>
-              <option value="email">Email Address (mailto:)</option>
-            </select>
+              onChange={(val) => setPayloadType(val as "url" | "wifi" | "email")}
+              options={QR_CONTENT_OPTIONS}
+            />
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor={ecId} className="block text-xs font-semibold text-[var(--text)]">
               Error Correction Level
             </label>
-            <select
+            <CustomSelect
               id={ecId}
+              name="qr-error-correction"
               value={ecLevel}
-              onChange={(e) => setEcLevel(e.target.value as "L" | "M" | "Q" | "H")}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm"
-            >
-              <option value="L">L (7% — Compact)</option>
-              <option value="M">M (15% — Standard)</option>
-              <option value="Q">Q (25% — Print Ready)</option>
-              <option value="H">H (30% — Maximum Resilience)</option>
-            </select>
+              onChange={(val) => setEcLevel(val as "L" | "M" | "Q" | "H")}
+              options={QR_EC_OPTIONS}
+            />
           </div>
         </div>
 

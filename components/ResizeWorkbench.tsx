@@ -9,6 +9,8 @@ import {
   type ProcessedImage,
 } from "@/lib/image-engine";
 import { revokeProcessedUrls } from "@/lib/download";
+import { CustomSelect } from "./CustomSelect";
+import { RESIZE_FIT_OPTIONS, RESIZE_FORMAT_OPTIONS } from "@/lib/select-options";
 import { Dropzone } from "./Dropzone";
 import { ProcessedResultsList } from "./ProcessedResultsList";
 
@@ -181,32 +183,26 @@ export function ResizeWorkbench({
             <label htmlFor={fitId} className="block text-xs font-semibold text-[var(--text)]">
               Fit Mode
             </label>
-            <select
+            <CustomSelect
               id={fitId}
+              name="resize-fit-mode"
               value={fit}
-              onChange={(e) => setFit(e.target.value as "cover" | "contain" | "stretch")}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-            >
-              <option value="cover">Cover (Smart Center Crop)</option>
-              <option value="contain">Contain (No Crop + Pad)</option>
-              <option value="stretch">Stretch to Exact Box</option>
-            </select>
+              onChange={(val) => setFit(val as "cover" | "contain" | "stretch")}
+              options={RESIZE_FIT_OPTIONS}
+            />
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
               Output Format
             </label>
-            <select
+            <CustomSelect
               id={fmtId}
+              name="resize-output-format"
               value={outputFormat}
-              onChange={(e) => setOutputFormat(e.target.value as OutputFormat)}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-            >
-              <option value="image/jpeg">JPEG (.jpg)</option>
-              <option value="image/png">PNG (.png)</option>
-              <option value="image/webp">WebP (.webp)</option>
-            </select>
+              onChange={(val) => setOutputFormat(val as OutputFormat)}
+              options={RESIZE_FORMAT_OPTIONS}
+            />
           </div>
 
           <div className="space-y-1.5">
