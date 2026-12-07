@@ -19,6 +19,7 @@ All image compression, conversion, resizing, EXIF metadata inspection/stripping,
 
 - `NEXT_PUBLIC_SITE_URL` — Public site base URL (auto-falls back to `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL`).
 - `NEXT_PUBLIC_GSC_VERIFICATION` — Google Search Console `<meta name="google-site-verification" ...>` verification token.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics 4 Measurement ID (`G-52SJK6VPTH`).
 
 ## Local Development & Verification
 

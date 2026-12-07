@@ -27,11 +27,13 @@ export default function PrivacyPage() {
           removes that key immediately.
         </p>
         <p>
-          <strong className="text-[var(--text)]">3. Standard Server Logs &amp; Future Advertising:</strong>{" "}
-          Hosting infrastructure may record standard anonymous HTTP request metadata (such as page URL
-          and user agent) for uptime and security. If third-party analytics or ad networks (such as
-          Google AdSense) are enabled in the future, this policy will be updated with clear cookie
-          disclosure and opt-out controls.
+          <strong className="text-[var(--text)]">3. Analytics &amp; Measurement:</strong>{" "}
+          {SITE_NAME} uses Google Analytics 4 (GA4) to collect aggregate, privacy-conscious traffic
+          and page-view metrics (such as popular tools, country region, and device type) so we can
+          improve tool speed and prioritize new presets. Your uploaded image bytes and filenames are
+          never sent to Google Analytics. Hosting infrastructure may also record standard HTTP
+          request metadata for uptime and security. If third-party advertising networks (such as
+          Google AdSense) are enabled in the future, this policy will be updated accordingly.
         </p>
       </div>
     </div>

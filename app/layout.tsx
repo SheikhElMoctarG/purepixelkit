@@ -10,6 +10,7 @@ import {
 } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -108,6 +109,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <GoogleAnalytics />
       </body>
     </html>
   );

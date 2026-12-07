@@ -19,6 +19,9 @@ export function getSiteUrl(): string {
 export const GSC_VERIFICATION =
   process.env.NEXT_PUBLIC_GSC_VERIFICATION || "s16r-T6q2iwNZ1pet4q_f71kyG0eC6C9ABl_MX6D6mo";
 
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-52SJK6VPTH";
+
 export const PRIMARY_NAV = [
   { href: "/compress", label: "Compress" },
   { href: "/convert", label: "Convert" },
