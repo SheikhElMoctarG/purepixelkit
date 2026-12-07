@@ -20,12 +20,12 @@ interface GradientPreset {
 }
 
 const BACKDROP_PRESETS: GradientPreset[] = [
-  { id: "ocean", label: "Ocean Dusk", stops: ["#0ea5e9", "#2563eb", "#4f46e5"] },
-  { id: "emerald", label: "Mint Slate", stops: ["#14b8a6", "#059669", "#0f766e"] },
-  { id: "sunset", label: "Amber Rose", stops: ["#f97316", "#ec4899", "#8b5cf6"] },
-  { id: "noir", label: "Midnight Noir", stops: ["#0f172a", "#1e293b", "#334155"] },
-  { id: "pearl", label: "Studio Light", stops: ["#e2e8f0", "#f8fafc", "#dbeafe"] },
-  { id: "aurora", label: "Cyber Aurora", stops: ["#06b6d4", "#6366f1", "#ec4899"] },
+  { id: "ocean", label: "Ocean", stops: ["#0ea5e9", "#2563eb", "#4f46e5"] },
+  { id: "emerald", label: "Mint", stops: ["#14b8a6", "#059669", "#0f766e"] },
+  { id: "sunset", label: "Sunset", stops: ["#f97316", "#ec4899", "#8b5cf6"] },
+  { id: "noir", label: "Noir", stops: ["#0f172a", "#1e293b", "#334155"] },
+  { id: "pearl", label: "Light", stops: ["#e2e8f0", "#f8fafc", "#dbeafe"] },
+  { id: "aurora", label: "Aurora", stops: ["#06b6d4", "#6366f1", "#ec4899"] },
 ];
 
 type AspectPreset = "auto" | "16:9" | "4:3" | "1:1" | "9:16";
@@ -122,25 +122,21 @@ export function ScreenshotBeautifierWorkbench() {
     };
   }, [loadedImg]);
 
-  const loadImage = useCallback(
-    async (file: File) => {
-      setBusy(true);
-      setStatusMsg(null);
-      try {
-        const next = await loadImageElement(file);
-        setLoadedImg((prev) => {
-          if (prev) URL.revokeObjectURL(prev.objectUrl);
-          return next;
-        });
-        setSourceFile(file);
-      } finally {
-        setBusy(false);
-      }
-    },
-    [],
-  );
+  const loadImage = useCallback(async (file: File) => {
+    setBusy(true);
+    setStatusMsg(null);
+    try {
+      const next = await loadImageElement(file);
+      setLoadedImg((prev) => {
+        if (prev) URL.revokeObjectURL(prev.objectUrl);
+        return next;
+      });
+      setSourceFile(file);
+    } finally {
+      setBusy(false);
+    }
+  }, []);
 
-  // Support Ctrl+V pasting screenshots directly
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
@@ -191,7 +187,6 @@ export function ScreenshotBeautifierWorkbench() {
       const ctx = targetCanvas.getContext("2d");
       if (!ctx) return;
 
-      // Gradient backdrop
       const grad = ctx.createLinearGradient(0, 0, outW, outH);
       grad.addColorStop(0, backdrop.stops[0]);
       grad.addColorStop(0.5, backdrop.stops[1]);
@@ -203,7 +198,6 @@ export function ScreenshotBeautifierWorkbench() {
       const cardY = Math.round((outH - cardH) / 2);
       const cr = Math.min(radius * scaleOutput, cardW / 4);
 
-      // Elevation shadow
       ctx.save();
       ctx.shadowColor = "rgba(2, 6, 23, 0.38)";
       ctx.shadowBlur = shadowBlur * scaleOutput;
@@ -213,7 +207,6 @@ export function ScreenshotBeautifierWorkbench() {
       ctx.fill();
       ctx.restore();
 
-      // Clipped mockup window contents
       ctx.save();
       roundRectPath(ctx, cardX, cardY, cardW, cardH, cr);
       ctx.clip();
@@ -226,8 +219,7 @@ export function ScreenshotBeautifierWorkbench() {
         const dotR = Math.max(4, Math.round(6 * scaleOutput));
         const dotStart = cardX + Math.round(20 * scaleOutput);
         const dotGap = Math.round(18 * scaleOutput);
-        const colors = ["#ef4444", "#f59e0b", "#22c55e"];
-        colors.forEach((col, i) => {
+        ["#ef4444", "#f59e0b", "#22c55e"].forEach((col, i) => {
           ctx.beginPath();
           ctx.arc(dotStart + i * dotGap, dotY, dotR, 0, Math.PI * 2);
           ctx.fillStyle = col;
@@ -281,119 +273,176 @@ export function ScreenshotBeautifierWorkbench() {
     }
   };
 
+  if (!loadedImg) {
+    return (
+      <div className="space-y-4">
+        <Dropzone
+          multiple={false}
+          busy={busy}
+          accept=".png,.jpg,.jpeg,.webp,.heic,.heif,image/*"
+          onFilesSelected={(f) => f[0] && void loadImage(f[0])}
+          onTrySample={() => void handleSample()}
+          label="Drop or paste (Ctrl+V) a screenshot to beautify"
+          hint="Instant studio mockups with macOS frames, gradients & shadows — zero watermarks"
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6">
+    <div className="grid items-start gap-6 lg:grid-cols-12">
+      {/* Live Preview First on Mobile */}
+      <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 lg:order-2 lg:col-span-8">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <p className="text-sm font-bold text-[var(--text)]">Live Mockup Preview</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                URL.revokeObjectURL(loadedImg.objectUrl);
+                setLoadedImg(null);
+                setSourceFile(null);
+                setStatusMsg(null);
+              }}
+              className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-3.5 text-xs font-semibold text-[var(--text)]"
+            >
+              Change Screenshot
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleCopyPng()}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]"
+            >
+              {copied ? (
+                <Check className="h-4 w-4 text-[var(--success)]" aria-hidden="true" />
+              ) : (
+                <Copy className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{copied ? "Copied!" : "Copy PNG"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleExport()}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Download Mockup</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3">
+          <canvas ref={canvasRef} className="max-h-[60vh] w-auto max-w-full rounded-lg" />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          {statusMsg ? (
+            <p role="status" className="font-semibold text-[var(--success)]">
+              {statusMsg}
+            </p>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
+              <ClipboardPaste className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
+              <span>Tip: Press Ctrl+V anytime to swap screenshot</span>
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Controls Sidebar */}
       <section
         aria-label="Mockup Frame Options"
-        className="surface-card space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+        className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 lg:sticky lg:top-20 lg:order-1 lg:col-span-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text)]">
-            <Frame className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
-            <span>Gradient Backdrop &amp; Window Frame Controls</span>
-          </h2>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
-            <ClipboardPaste className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
-            <span>Tip: Press Ctrl+V anywhere to paste a screenshot</span>
-          </span>
-        </div>
+        <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text)] sm:text-base">
+          <Frame className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+          <span>Backdrop &amp; Frame</span>
+        </h2>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Gradient presets">
-          {BACKDROP_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              aria-pressed={backdrop.id === preset.id}
-              onClick={() => setBackdrop(preset)}
-              className={`inline-flex min-h-9 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-colors ${
-                backdrop.id === preset.id
-                  ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
-                  : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="h-4 w-4 rounded-full border border-black/15"
-                style={{
-                  background: `linear-gradient(135deg, ${preset.stops[0]}, ${preset.stops[2]})`,
-                }}
-              />
-              <span>{preset.label}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5">
-            <label htmlFor={ratioId} className="block text-xs font-semibold text-[var(--text)]">
-              Output Ratio
-            </label>
-            <CustomSelect
-              id={ratioId}
-              name="frame-aspect-ratio"
-              value={ratio}
-              onChange={(v) => setRatio(v as AspectPreset)}
-              options={FRAME_RATIO_OPTIONS}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-[var(--text)]">Window Frame</span>
-            <div className="grid grid-cols-3 gap-1.5">
-              {(
-                [
-                  { id: "mac-light", label: "Light" },
-                  { id: "mac-dark", label: "Dark" },
-                  { id: "clean", label: "None" },
-                ] as const
-              ).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  aria-pressed={windowTheme === t.id}
-                  onClick={() => setWindowTheme(t.id)}
-                  className={`min-h-10 rounded-xl border text-xs font-semibold ${
-                    windowTheme === t.id
-                      ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
-                      : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={titleId} className="block text-xs font-semibold text-[var(--text)]">
-              Title Bar URL / Label
-            </label>
-            <input
-              id={titleId}
-              type="text"
-              disabled={windowTheme === "clean"}
-              value={windowTitle}
-              onChange={(e) => setWindowTitle(e.target.value)}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-sm text-[var(--text)]"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
-              Export Format
-            </label>
-            <CustomSelect
-              id={fmtId}
-              name="frame-export-format"
-              value={format}
-              onChange={(v) => setFormat(v as "image/png" | "image/webp" | "image/jpeg")}
-              options={RESIZE_FORMAT_OPTIONS}
-            />
+        <div className="space-y-1.5">
+          <span className="block text-xs font-semibold text-[var(--text)]">Gradient Backdrop</span>
+          <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Gradient presets">
+            {BACKDROP_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                aria-pressed={backdrop.id === preset.id}
+                onClick={() => setBackdrop(preset)}
+                className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-semibold transition-colors ${
+                  backdrop.id === preset.id
+                    ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
+                    : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/15"
+                  style={{
+                    background: `linear-gradient(135deg, ${preset.stops[0]}, ${preset.stops[2]})`,
+                  }}
+                />
+                <span>{preset.label}</span>
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div className="space-y-1.5">
+        <div className="space-y-1.5">
+          <span className="block text-xs font-semibold text-[var(--text)]">Window Frame</span>
+          <div className="grid grid-cols-3 gap-1.5">
+            {(
+              [
+                { id: "mac-light", label: "Light" },
+                { id: "mac-dark", label: "Dark" },
+                { id: "clean", label: "None" },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={windowTheme === t.id}
+                onClick={() => setWindowTheme(t.id)}
+                className={`min-h-10 rounded-xl border text-xs font-semibold ${
+                  windowTheme === t.id
+                    ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
+                    : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor={ratioId} className="block text-xs font-semibold text-[var(--text)]">
+            Output Ratio
+          </label>
+          <CustomSelect
+            id={ratioId}
+            name="frame-aspect-ratio"
+            value={ratio}
+            onChange={(v) => setRatio(v as AspectPreset)}
+            options={FRAME_RATIO_OPTIONS}
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor={titleId} className="block text-xs font-semibold text-[var(--text)]">
+            Title Bar URL / Label
+          </label>
+          <input
+            id={titleId}
+            type="text"
+            disabled={windowTheme === "clean"}
+            value={windowTitle}
+            onChange={(e) => setWindowTitle(e.target.value)}
+            className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-sm text-[var(--text)]"
+          />
+        </div>
+
+        <div className="space-y-2 border-t border-[var(--border)] pt-3">
+          <div>
             <label htmlFor={padId} className="block text-xs font-semibold text-[var(--text)]">
               Outer Padding ({padding}px)
             </label>
@@ -407,7 +456,7 @@ export function ScreenshotBeautifierWorkbench() {
               className="w-full"
             />
           </div>
-          <div className="space-y-1.5">
+          <div>
             <label htmlFor={radId} className="block text-xs font-semibold text-[var(--text)]">
               Corner Radius ({radius}px)
             </label>
@@ -421,7 +470,7 @@ export function ScreenshotBeautifierWorkbench() {
               className="w-full"
             />
           </div>
-          <div className="space-y-1.5">
+          <div>
             <label htmlFor={shadId} className="block text-xs font-semibold text-[var(--text)]">
               Drop Shadow ({shadowBlur}px)
             </label>
@@ -436,71 +485,20 @@ export function ScreenshotBeautifierWorkbench() {
             />
           </div>
         </div>
-      </section>
 
-      {!loadedImg ? (
-        <Dropzone
-          multiple={false}
-          busy={busy}
-          accept=".png,.jpg,.jpeg,.webp,.heic,.heif,image/*"
-          onFilesSelected={(f) => f[0] && void loadImage(f[0])}
-          onTrySample={() => void handleSample()}
-          label="Drop or paste (Ctrl+V) a screenshot to frame it with gradients & shadows"
-          hint="Instant social mockups for X, LinkedIn, Product Hunt & docs — zero watermarks"
-        />
-      ) : (
-        <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-bold text-[var(--text)]">
-              Live Mockup Preview
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  URL.revokeObjectURL(loadedImg.objectUrl);
-                  setLoadedImg(null);
-                  setSourceFile(null);
-                  setStatusMsg(null);
-                }}
-                className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-3.5 text-xs font-semibold text-[var(--text)]"
-              >
-                New Screenshot
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleCopyPng()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]"
-              >
-                {copied ? (
-                  <Check className="h-4 w-4 text-[var(--success)]" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>{copied ? "Copied!" : "Copy PNG"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleExport()}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Mockup</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="flex justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-3">
-            <canvas ref={canvasRef} className="max-h-[65vh] w-auto max-w-full rounded-lg" />
-          </div>
-
-          {statusMsg && (
-            <p role="status" className="text-xs font-semibold text-[var(--success)]">
-              {statusMsg}
-            </p>
-          )}
+        <div className="space-y-1.5 border-t border-[var(--border)] pt-3">
+          <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
+            Export Format
+          </label>
+          <CustomSelect
+            id={fmtId}
+            name="frame-export-format"
+            value={format}
+            onChange={(v) => setFormat(v as "image/png" | "image/webp" | "image/jpeg")}
+            options={RESIZE_FORMAT_OPTIONS}
+          />
         </div>
-      )}
+      </section>
     </div>
   );
 }

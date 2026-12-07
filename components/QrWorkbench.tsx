@@ -87,7 +87,7 @@ export function QrWorkbench() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      <section className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-7">
+      <section className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:order-1 lg:col-span-7">
         <h2 className="text-base font-bold text-[var(--text)]">QR Code Content & Styling</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -221,7 +221,7 @@ export function QrWorkbench() {
         </p>
       </section>
 
-      <section className="surface-card flex flex-col items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-5">
+      <section className="surface-card order-first flex flex-col items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:order-2 lg:col-span-5">
         <div className="flex w-full items-center justify-between">
           <h2 className="text-base font-bold text-[var(--text)]">Live Preview</h2>
           <span className="text-xs text-[var(--text-muted)]">Vector SVG + {qrSize}px PNG</span>

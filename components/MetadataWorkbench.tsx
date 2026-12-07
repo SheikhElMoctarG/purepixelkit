@@ -16,15 +16,17 @@ import { METADATA_EXPORT_OPTIONS } from "@/lib/select-options";
 import { Dropzone } from "./Dropzone";
 
 export function MetadataWorkbench() {
+  const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [entries, setEntries] = useState<MetadataEntry[]>([]);
   const [cleaned, setCleaned] = useState<ProcessedImage | null>(null);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>("original");
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const inspectAndPrepare = async (files: File[]) => {
+  const inspectAndPrepare = async (files: File[], fmt: OutputFormat = outputFormat) => {
     const file = files[0];
     if (!file) return;
+    setSourceFile(file);
     setBusy(true);
     setErrorMsg(null);
     try {
@@ -34,7 +36,7 @@ export function MetadataWorkbench() {
       }
       const parsed = await inspectImageMetadata(file);
       const stripped = await compressOrConvertImage(file, {
-        outputFormat,
+        outputFormat: fmt,
         quality: 0.95,
         suffix: "-clean-no-exif",
       });
@@ -47,6 +49,14 @@ export function MetadataWorkbench() {
     }
   };
 
+  const handleFormatChange = (val: string) => {
+    const next = val as OutputFormat;
+    setOutputFormat(next);
+    if (sourceFile) {
+      void inspectAndPrepare([sourceFile], next);
+    }
+  };
+
   const handleSample = async () => {
     const sample = await generateSampleImageFile("sample-camera-check.png", 1200, 800);
     await inspectAndPrepare([sample]);
@@ -55,26 +65,9 @@ export function MetadataWorkbench() {
   const sensitiveCount = entries.filter((e) => e.sensitive).length;
 
   return (
-    <div className="space-y-6">
-      <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div className="space-y-0.5">
-          <p className="text-sm font-semibold text-[var(--text)]">Clean Export Format</p>
-          <p className="text-xs text-[var(--text-muted)]">
-            Re-encodes pure pixels onto a fresh canvas to permanently purge EXIF, GPS & XMP blocks.
-          </p>
-        </div>
-        <div className="w-full sm:w-64">
-          <CustomSelect
-            name="metadata-export-format"
-            ariaLabel="Clean export image format"
-            value={outputFormat}
-            onChange={(val) => setOutputFormat(val as OutputFormat)}
-            options={METADATA_EXPORT_OPTIONS}
-          />
-        </div>
-      </div>
-
+    <div className="space-y-5">
       <Dropzone
+        compact={!!cleaned}
         multiple={false}
         busy={busy}
         onFilesSelected={(files) => void inspectAndPrepare(files)}
@@ -82,6 +75,24 @@ export function MetadataWorkbench() {
         label="Drop a JPEG, PNG, or WebP to inspect & strip hidden metadata"
         hint="Inspects camera model, GPS coordinates, timestamps, and strips all headers locally"
       />
+
+      <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div className="space-y-0.5">
+          <p className="text-sm font-semibold text-[var(--text)]">Clean Export Format</p>
+          <p className="text-xs text-[var(--text-muted)]">
+            Re-encodes pure pixels onto a fresh canvas to permanently purge EXIF, GPS &amp; XMP blocks.
+          </p>
+        </div>
+        <div className="w-full sm:w-64">
+          <CustomSelect
+            name="metadata-export-format"
+            ariaLabel="Clean export image format"
+            value={outputFormat}
+            onChange={handleFormatChange}
+            options={METADATA_EXPORT_OPTIONS}
+          />
+        </div>
+      </div>
 
       {errorMsg && (
         <div

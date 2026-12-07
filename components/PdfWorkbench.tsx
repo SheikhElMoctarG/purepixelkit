@@ -240,9 +240,19 @@ export function PdfWorkbench({
         role="tabpanel"
         aria-labelledby="tab-img2pdf"
         hidden={activeTab !== "img2pdf"}
-        className="space-y-6"
+        className="space-y-4"
       >
-        <section className="surface-card grid gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:grid-cols-2">
+        <Dropzone
+          compact={imageQueue.length > 0}
+          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.svg,image/*"
+          busy={busy}
+          onFilesSelected={handleAddImagesForPdf}
+          onTrySample={() => void handleSampleImagesToPdf()}
+          label="Drop JPG, PNG, WebP, or HEIC images to combine into a PDF"
+          hint="Reorder pages, set A4 / US Letter / Fit dimensions, and compile offline"
+        />
+
+        <section className="surface-card grid gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-2 sm:p-5">
           <div className="space-y-1.5">
             <label htmlFor={pageSizeId} className="block text-xs font-semibold text-[var(--text)]">
               Page Size Preset
@@ -269,19 +279,10 @@ export function PdfWorkbench({
               disabled={pageSize === "fit"}
               value={marginPt}
               onChange={(e) => setMarginPt(Number(e.target.value))}
-              className="mt-2.5 w-full"
+              className="w-full"
             />
           </div>
         </section>
-
-        <Dropzone
-          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.svg,image/*"
-          busy={busy}
-          onFilesSelected={handleAddImagesForPdf}
-          onTrySample={() => void handleSampleImagesToPdf()}
-          label="Drop JPG, PNG, WebP, or HEIC images to combine into a PDF"
-          hint="Reorder pages below, set A4 / US Letter / Fit dimensions, and build locally without uploading"
-        />
 
         {imageQueue.length > 0 && (
           <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -387,9 +388,19 @@ export function PdfWorkbench({
         role="tabpanel"
         aria-labelledby="tab-pdf2img"
         hidden={activeTab !== "pdf2img"}
-        className="space-y-6"
+        className="space-y-4"
       >
-        <section className="surface-card grid gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:grid-cols-3">
+        <Dropzone
+          compact={renderedPages.length > 0}
+          accept="application/pdf,.pdf"
+          multiple={false}
+          busy={busy}
+          onFilesSelected={(f) => void handleRenderPdf(f)}
+          label="Drop a PDF file here to render every page as PNG or JPG"
+          hint="Uses Mozilla PDF.js locally inside your browser — zero server uploads"
+        />
+
+        <section className="surface-card grid gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-3 sm:p-5">
           <div className="space-y-1.5">
             <label htmlFor={imgFmtId} className="block text-xs font-semibold text-[var(--text)]">
               Export Image Format
@@ -415,7 +426,7 @@ export function PdfWorkbench({
               step={0.5}
               value={pdfScale}
               onChange={(e) => setPdfScale(Number(e.target.value))}
-              className="mt-2.5 w-full"
+              className="w-full"
             />
           </div>
 
@@ -433,15 +444,6 @@ export function PdfWorkbench({
             />
           </div>
         </section>
-
-        <Dropzone
-          accept="application/pdf,.pdf"
-          multiple={false}
-          busy={busy}
-          onFilesSelected={(f) => void handleRenderPdf(f)}
-          label="Drop a PDF file here to render every page as PNG or JPG"
-          hint="Uses Mozilla PDF.js locally inside your browser — zero server uploads"
-        />
 
         {renderedPages.length > 0 && (
           <div className="space-y-4">
@@ -501,9 +503,23 @@ export function PdfWorkbench({
         role="tabpanel"
         aria-labelledby="tab-merge-split"
         hidden={activeTab !== "merge-split"}
-        className="space-y-6"
+        className="space-y-4"
       >
-        <section className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <Dropzone
+          compact={pdfQueue.length > 0 && mergeSplitAction === "merge"}
+          accept="application/pdf,.pdf"
+          multiple={mergeSplitAction === "merge"}
+          busy={busy}
+          onFilesSelected={(f) => void handleAddPdfs(f)}
+          label={
+            mergeSplitAction === "merge"
+              ? "Drop two or more PDF files here to merge in order"
+              : "Drop a PDF file to extract or split pages"
+          }
+          hint="Merges and splits PDF pages 100% locally via pdf-lib without server storage"
+        />
+
+        <section className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
           <div className="flex flex-wrap gap-2" role="group" aria-label="PDF merge or split action">
             {(
               [
@@ -548,19 +564,6 @@ export function PdfWorkbench({
             </div>
           )}
         </section>
-
-        <Dropzone
-          accept="application/pdf,.pdf"
-          multiple={mergeSplitAction === "merge"}
-          busy={busy}
-          onFilesSelected={(f) => void handleAddPdfs(f)}
-          label={
-            mergeSplitAction === "merge"
-              ? "Drop two or more PDF files here to merge in order"
-              : "Drop a PDF file to extract or split pages"
-          }
-          hint="Merges and splits PDF pages 100% locally via pdf-lib without server storage"
-        />
 
         {pdfQueue.length > 0 && (
           <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">

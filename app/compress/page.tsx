@@ -50,12 +50,12 @@ export default function CompressPage() {
 
       <section className="mt-10 space-y-3">
         <h2 className="text-lg font-bold text-[var(--text)]">Dedicated KB Target Presets</h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {COMPRESS_PAGES.map((p) => (
             <Link
               key={p.slug}
               href={`/${p.slug}`}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)] hover:text-[var(--brand)]"
+              className="flex min-h-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-center text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)] hover:text-[var(--brand)]"
             >
               {p.title}
             </Link>

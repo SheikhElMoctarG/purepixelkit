@@ -256,7 +256,7 @@ export function SvgBase64Workbench({
                       setCopiedSvg(true);
                       setTimeout(() => setCopiedSvg(false), 1500);
                     }}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 text-xs font-semibold text-[var(--text)]"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)]"
                   >
                     {copiedSvg ? (
                       <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
@@ -273,7 +273,7 @@ export function SvgBase64Workbench({
                         "optimized.svg",
                       )
                     }
-                    className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[var(--brand)] px-3 text-xs font-semibold text-[var(--brand-fg)]"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--brand)] px-3.5 text-xs font-semibold text-[var(--brand-fg)]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Save .svg</span>
@@ -349,7 +349,7 @@ export function SvgBase64Workbench({
                   <button
                     type="button"
                     onClick={() => void copyText(snippet.key, snippet.value)}
-                    className="inline-flex min-h-8 items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 text-xs font-semibold text-[var(--text)]"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)]"
                   >
                     {copiedField === snippet.key ? (
                       <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />

@@ -161,7 +161,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -223,25 +223,25 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {CORE_TOOL_CARDS.map((card) => {
             const Icon = card.icon;
             return (
               <Link
                 key={card.href}
                 href={card.href}
-                className="surface-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 no-underline transition-colors hover:border-[var(--brand)]"
+                className="surface-card flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 no-underline transition-colors hover:border-[var(--brand)] sm:p-5"
               >
                 <div>
-                  <div className="mb-3 grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--brand)]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="mb-2.5 grid h-9 w-9 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--brand)] sm:mb-3 sm:h-10 sm:w-10">
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base font-bold text-[var(--text)]">{card.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                  <h3 className="text-sm font-bold text-[var(--text)] sm:text-base">{card.title}</h3>
+                  <p className="mt-1 hidden text-xs leading-relaxed text-[var(--text-muted)] sm:block sm:text-sm">
                     {card.desc}
                   </p>
                 </div>
-                <span className="mt-4 text-xs font-semibold text-[var(--brand)]">Open Tool →</span>
+                <span className="mt-3 text-xs font-semibold text-[var(--brand)] sm:mt-4">Open Tool →</span>
               </Link>
             );
           })}

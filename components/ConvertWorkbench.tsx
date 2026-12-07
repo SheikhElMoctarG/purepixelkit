@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRightLeft, RefreshCw } from "lucide-react";
+import { ArrowRightLeft } from "lucide-react";
 import {
   compressOrConvertImage,
   generateSampleImageFile,
@@ -9,8 +9,8 @@ import {
   type ProcessedImage,
 } from "@/lib/image-engine";
 import { revokeProcessedUrls } from "@/lib/download";
-import { CustomSelect } from "./CustomSelect";
 import { CONVERT_FORMAT_OPTIONS, SVG_SCALE_OPTIONS } from "@/lib/select-options";
+import { CustomSelect } from "./CustomSelect";
 import { Dropzone } from "./Dropzone";
 import { ProcessedResultsList } from "./ProcessedResultsList";
 
@@ -28,6 +28,7 @@ export function ConvertWorkbench({
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const resultsRef = useRef<ProcessedImage[]>([]);
+  const skipAutoRunRef = useRef(true);
 
   const fmtId = useId();
   const qualId = useId();
@@ -69,7 +70,21 @@ export function ConvertWorkbench({
     [bgColor, quality, svgScale, targetFormat],
   );
 
+  useEffect(() => {
+    if (skipAutoRunRef.current) {
+      skipAutoRunRef.current = false;
+      return;
+    }
+    if (sourceFiles.length === 0) return;
+    const timer = setTimeout(() => {
+      void runConvert(sourceFiles);
+    }, 240);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [targetFormat, quality, bgColor, svgScale]);
+
   const handleNewFiles = (files: File[]) => {
+    skipAutoRunRef.current = false;
     const merged = [...sourceFiles, ...files];
     setSourceFiles(merged);
     void runConvert(merged);
@@ -102,108 +117,131 @@ export function ConvertWorkbench({
     setSourceFiles((prev) => prev.filter((_, i) => i !== idx));
   };
 
-  return (
-    <div className="space-y-6">
-      <section
-        aria-label="Conversion Options"
-        className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
-      >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text)]">
-            <ArrowRightLeft className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
-            <span>Format Conversion Settings</span>
-          </h2>
-          {sourceFiles.length > 0 && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void runConvert(sourceFiles)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--brand)]"
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Re-convert Batch</span>
-            </button>
-          )}
+  const hasFiles = sourceFiles.length > 0;
+
+  const settingsCard = (
+    <section
+      aria-label="Conversion Options"
+      className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
+    >
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text)] sm:text-base">
+          <ArrowRightLeft className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+          <span>Conversion Settings</span>
+        </h2>
+        {hasFiles && (
+          <span className="text-[11px] font-semibold text-[var(--brand)]">
+            {busy ? "Updating..." : "Live auto-update"}
+          </span>
+        )}
+      </div>
+
+      <div className={`grid gap-3.5 ${hasFiles ? "grid-cols-1" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
+        <div className="space-y-1.5">
+          <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
+            Convert To
+          </label>
+          <CustomSelect
+            id={fmtId}
+            name="convert-target-format"
+            value={targetFormat}
+            onChange={(val) => setTargetFormat(val as OutputFormat)}
+            options={CONVERT_FORMAT_OPTIONS}
+          />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5">
-            <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
-              Convert To
-            </label>
-            <CustomSelect
-              id={fmtId}
-              name="convert-target-format"
-              value={targetFormat}
-              onChange={(val) => setTargetFormat(val as OutputFormat)}
-              options={CONVERT_FORMAT_OPTIONS}
-            />
-          </div>
+        <div className="space-y-1.5">
+          <label htmlFor={qualId} className="block text-xs font-semibold text-[var(--text)]">
+            Quality ({quality}%{targetFormat === "image/png" ? " · Lossless" : ""})
+          </label>
+          <input
+            id={qualId}
+            type="range"
+            min={20}
+            max={100}
+            disabled={targetFormat === "image/png"}
+            value={quality}
+            onChange={(e) => setQuality(Number(e.target.value))}
+            className="w-full"
+          />
+        </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor={qualId} className="block text-xs font-semibold text-[var(--text)]">
-              Quality ({quality}%{targetFormat === "image/png" ? " · Lossless" : ""})
-            </label>
+        <div className="space-y-1.5">
+          <label htmlFor={bgId} className="block text-xs font-semibold text-[var(--text)]">
+            JPEG Background Fill
+          </label>
+          <div className="flex items-center gap-2">
             <input
-              id={qualId}
-              type="range"
-              min={20}
-              max={100}
-              disabled={targetFormat === "image/png"}
-              value={quality}
-              onChange={(e) => setQuality(Number(e.target.value))}
-              className="mt-2 w-full"
+              id={bgId}
+              type="color"
+              value={bgColor}
+              onChange={(e) => setBgColor(e.target.value)}
+              className="h-10 w-12 cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-1"
             />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={bgId} className="block text-xs font-semibold text-[var(--text)]">
-              JPEG Background Fill
-            </label>
-            <div className="flex items-center gap-2">
-              <input
-                id={bgId}
-                type="color"
-                value={bgColor}
-                onChange={(e) => setBgColor(e.target.value)}
-                className="h-10 w-12 cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-1"
-              />
-              <span className="font-mono text-xs text-[var(--text-muted)]">{bgColor}</span>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={scaleId} className="block text-xs font-semibold text-[var(--text)]">
-              SVG Raster Scale
-            </label>
-            <CustomSelect
-              id={scaleId}
-              name="svg-raster-scale"
-              value={String(svgScale)}
-              onChange={(val) => setSvgScale(Number(val))}
-              options={SVG_SCALE_OPTIONS}
-            />
+            <span className="font-mono text-xs text-[var(--text-muted)]">{bgColor}</span>
           </div>
         </div>
-      </section>
 
-      <Dropzone
-        busy={busy}
-        onFilesSelected={handleNewFiles}
-        onTrySample={handleSample}
-        label="Drop WebP, PNG, JPG, AVIF, SVG or BMP files to convert"
-      />
-
-      {errorMsg && (
-        <div
-          role="alert"
-          className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
-        >
-          {errorMsg}
+        <div className="space-y-1.5">
+          <label htmlFor={scaleId} className="block text-xs font-semibold text-[var(--text)]">
+            SVG Raster Scale
+          </label>
+          <CustomSelect
+            id={scaleId}
+            name="svg-raster-scale"
+            value={String(svgScale)}
+            onChange={(val) => setSvgScale(Number(val))}
+            options={SVG_SCALE_OPTIONS}
+          />
         </div>
-      )}
+      </div>
+    </section>
+  );
 
-      <ProcessedResultsList results={results} onClear={handleClear} onRemoveItem={handleRemove} />
+  if (!hasFiles) {
+    return (
+      <div className="space-y-4">
+        <Dropzone
+          busy={busy}
+          onFilesSelected={handleNewFiles}
+          onTrySample={handleSample}
+          label="Drop WebP, PNG, JPG, AVIF, SVG or BMP files to convert"
+        />
+
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        {settingsCard}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-12">
+      <div className="space-y-4 lg:order-2 lg:col-span-8">
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        <ProcessedResultsList results={results} onClear={handleClear} onRemoveItem={handleRemove} />
+
+        <Dropzone compact busy={busy} onFilesSelected={handleNewFiles} />
+      </div>
+
+      <div className="lg:sticky lg:top-20 lg:order-1 lg:col-span-4">
+        {settingsCard}
+      </div>
     </div>
   );
 }

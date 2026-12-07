@@ -71,10 +71,10 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 lg:hidden"
+          className="max-h-[78dvh] overflow-y-auto border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 lg:hidden"
         >
           <nav aria-label="Mobile menu">
-            <ul className="grid gap-1 sm:grid-cols-2">
+            <ul className="grid grid-cols-2 gap-1.5">
               {[...PRIMARY_NAV, ...EXTRA_TOOLS_NAV].map((item) => {
                 const active = pathname === item.href;
                 return (
@@ -83,10 +83,10 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium ${
+                      className={`flex min-h-11 items-center rounded-xl border px-3 py-2 text-xs font-semibold sm:text-sm ${
                         active
-                          ? "bg-[var(--accent-soft)] font-semibold text-[var(--brand)]"
-                          : "text-[var(--text)] hover:bg-[var(--surface-muted)]"
+                          ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
+                          : "border-[var(--border)] bg-[var(--surface-muted)]/60 text-[var(--text)] hover:border-[var(--brand)]"
                       }`}
                     >
                       {item.label}

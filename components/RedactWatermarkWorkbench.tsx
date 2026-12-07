@@ -21,7 +21,7 @@ type RedactMode = "pixelate" | "blur" | "blackout";
 type WatermarkPosition = "tiled" | "bottom-right" | "center";
 
 interface RedactBox {
-  x: number; // 0..1 normalized
+  x: number;
   y: number;
   w: number;
   h: number;
@@ -89,7 +89,6 @@ function applyEffectsToCanvas(
   ctx.clearRect(0, 0, width, height);
   ctx.drawImage(img, 0, 0, width, height);
 
-  // Apply redactions
   for (const box of boxes) {
     const rx = Math.round(box.x * width);
     const ry = Math.round(box.y * height);
@@ -109,7 +108,6 @@ function applyEffectsToCanvas(
       ctx.drawImage(img, 0, 0, width, height);
       ctx.restore();
     } else {
-      // Irreversible block pixelation via downscale/upscale
       const blockFactor = Math.max(4, Math.round(box.strength * 2.2));
       const smallW = Math.max(1, Math.round(rw / blockFactor));
       const smallH = Math.max(1, Math.round(rh / blockFactor));
@@ -137,7 +135,6 @@ function applyEffectsToCanvas(
     }
   }
 
-  // Apply watermark overlay
   const cleanText = watermark.text.trim();
   if (cleanText) {
     ctx.save();
@@ -193,7 +190,9 @@ export function RedactWatermarkWorkbench() {
   const [wmColor, setWmColor] = useState("#ffffff");
   const [wmOpacity, setWmOpacity] = useState(32);
   const [wmSize, setWmSize] = useState(55);
-  const [exportFormat, setExportFormat] = useState<"image/png" | "image/jpeg" | "image/webp">("image/png");
+  const [exportFormat, setExportFormat] = useState<"image/png" | "image/jpeg" | "image/webp">(
+    "image/png",
+  );
 
   const [busy, setBusy] = useState(false);
   const [exportInfo, setExportInfo] = useState<string | null>(null);
@@ -345,46 +344,133 @@ export function RedactWatermarkWorkbench() {
       const blob = await canvasToBlob(full, exportFormat, 0.94);
       const outName = buildOutputFilename(sourceFile.name, exportFormat, "-protected");
       triggerDownload(blob, outName);
-      setExportInfo(`Downloaded ${outName} (${formatBytes(blob.size)}) at full ${loadedImg.width}×${loadedImg.height}px.`);
+      setExportInfo(
+        `Downloaded ${outName} (${formatBytes(blob.size)}) at ${loadedImg.width}×${loadedImg.height}px.`,
+      );
     } finally {
       setBusy(false);
     }
   };
 
+  if (!loadedImg) {
+    return (
+      <div className="space-y-4">
+        <Dropzone
+          multiple={false}
+          busy={busy}
+          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*"
+          onFilesSelected={(f) => void handleLoadFile(f)}
+          onTrySample={() => void handleSample()}
+          label="Drop an ID, screenshot, or photo to blur or watermark"
+          hint="Drag boxes directly over faces, emails, plates, or card numbers — 100% offline"
+        />
+
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
+          >
+            {errorMsg}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6">
-      <section
-        aria-label="Privacy Redact & Watermark Settings"
-        className="surface-card space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text)]">
-            <ShieldAlert className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
-            <span>1. Redaction Brush &amp; 2. Watermark Overlay</span>
-          </h2>
-          {boxes.length > 0 && (
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setBoxes((b) => b.slice(0, -1))}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Undo Box ({boxes.length})</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setBoxes([])}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-semibold text-[var(--danger)]"
-              >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Clear All</span>
-              </button>
-            </div>
-          )}
+    <div className="grid items-start gap-6 lg:grid-cols-12">
+      {/* Canvas Studio Area First on Mobile */}
+      <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 lg:order-2 lg:col-span-8">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <p className="text-sm font-bold text-[var(--text)]">
+              Drag on image to hide area ({loadedImg.width}×{loadedImg.height}px)
+            </p>
+            <p className="text-xs text-[var(--text-muted)]">
+              Applied at full native resolution on export
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {boxes.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setBoxes((b) => b.slice(0, -1))}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text)]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Undo ({boxes.length})</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBoxes([])}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border)] px-3 text-xs font-semibold text-[var(--danger)]"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Clear</span>
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                URL.revokeObjectURL(loadedImg.objectUrl);
+                setLoadedImg(null);
+                setSourceFile(null);
+                setBoxes([]);
+                setExportInfo(null);
+              }}
+              className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-3.5 text-xs font-semibold text-[var(--text)]"
+            >
+              Change Image
+            </button>
+          </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="checkerboard-bg flex justify-center overflow-hidden rounded-xl border border-[var(--border)] p-2">
+          <canvas
+            ref={canvasRef}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            className="max-h-[60vh] w-auto max-w-full cursor-crosshair touch-none rounded-lg"
+          />
+        </div>
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          {exportInfo ? (
+            <p role="status" className="text-xs font-semibold text-[var(--success)]">
+              {exportInfo}
+            </p>
+          ) : (
+            <span className="text-xs text-[var(--text-muted)]">
+              Tip: Add watermark text on the left or drag boxes directly above.
+            </span>
+          )}
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void handleExportFullRes()}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Download Protected Image</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Controls Sidebar */}
+      <section
+        aria-label="Privacy Redact & Watermark Settings"
+        className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 lg:sticky lg:top-20 lg:order-1 lg:col-span-4"
+      >
+        <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text)] sm:text-base">
+          <ShieldAlert className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+          <span>Blur &amp; Watermark Tools</span>
+        </h2>
+
+        <div className="space-y-3.5">
           <div className="space-y-1.5">
             <label htmlFor={modeId} className="block text-xs font-semibold text-[var(--text)]">
               Drag-to-Hide Mode
@@ -410,13 +496,81 @@ export function RedactWatermarkWorkbench() {
               disabled={redactMode === "blackout"}
               value={strength}
               onChange={(e) => setStrength(Number(e.target.value))}
-              className="mt-2.5 w-full"
+              className="w-full"
             />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-3 border-t border-[var(--border)] pt-3">
+            <div className="space-y-1.5">
+              <label htmlFor={wmTextId} className="block text-xs font-semibold text-[var(--text)]">
+                Watermark Text (optional)
+              </label>
+              <input
+                id={wmTextId}
+                type="text"
+                placeholder="e.g. © PurePixelKit or DRAFT"
+                value={wmText}
+                onChange={(e) => setWmText(e.target.value)}
+                className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-sm text-[var(--text)]"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor={wmPosId} className="block text-xs font-semibold text-[var(--text)]">
+                Watermark Layout
+              </label>
+              <CustomSelect
+                id={wmPosId}
+                name="watermark-layout"
+                value={wmPosition}
+                onChange={(v) => setWmPosition(v as WatermarkPosition)}
+                options={WATERMARK_POS_OPTIONS}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor={wmOpId} className="block text-xs font-semibold text-[var(--text)]">
+                Opacity ({wmOpacity}%) &amp; Color
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="color"
+                  aria-label="Watermark text color"
+                  value={wmColor}
+                  onChange={(e) => setWmColor(e.target.value)}
+                  className="h-10 w-11 shrink-0 cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-0.5"
+                />
+                <input
+                  id={wmOpId}
+                  type="range"
+                  min={10}
+                  max={90}
+                  value={wmOpacity}
+                  onChange={(e) => setWmOpacity(Number(e.target.value))}
+                  className="w-full"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor={wmSizeId} className="block text-xs font-semibold text-[var(--text)]">
+                Text Scale ({wmSize}%)
+              </label>
+              <input
+                id={wmSizeId}
+                type="range"
+                min={25}
+                max={100}
+                value={wmSize}
+                onChange={(e) => setWmSize(Number(e.target.value))}
+                className="w-full"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5 border-t border-[var(--border)] pt-3">
             <label htmlFor={fmtId} className="block text-xs font-semibold text-[var(--text)]">
-              Export File Format
+              Export Format
             </label>
             <CustomSelect
               id={fmtId}
@@ -427,150 +581,7 @@ export function RedactWatermarkWorkbench() {
             />
           </div>
         </div>
-
-        <div className="grid gap-4 border-t border-[var(--border)] pt-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5">
-            <label htmlFor={wmTextId} className="block text-xs font-semibold text-[var(--text)]">
-              Watermark Text (optional)
-            </label>
-            <input
-              id={wmTextId}
-              type="text"
-              placeholder="e.g. © PurePixelKit or DRAFT"
-              value={wmText}
-              onChange={(e) => setWmText(e.target.value)}
-              className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-sm text-[var(--text)]"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={wmPosId} className="block text-xs font-semibold text-[var(--text)]">
-              Watermark Layout
-            </label>
-            <CustomSelect
-              id={wmPosId}
-              name="watermark-layout"
-              value={wmPosition}
-              onChange={(v) => setWmPosition(v as WatermarkPosition)}
-              options={WATERMARK_POS_OPTIONS}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={wmOpId} className="block text-xs font-semibold text-[var(--text)]">
-              Opacity ({wmOpacity}%) &amp; Color
-            </label>
-            <div className="flex items-center gap-2 pt-1">
-              <input
-                type="color"
-                aria-label="Watermark text color"
-                value={wmColor}
-                onChange={(e) => setWmColor(e.target.value)}
-                className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-0.5"
-              />
-              <input
-                id={wmOpId}
-                type="range"
-                min={10}
-                max={90}
-                value={wmOpacity}
-                onChange={(e) => setWmOpacity(Number(e.target.value))}
-                className="w-full"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={wmSizeId} className="block text-xs font-semibold text-[var(--text)]">
-              Text Scale ({wmSize}%)
-            </label>
-            <input
-              id={wmSizeId}
-              type="range"
-              min={25}
-              max={100}
-              value={wmSize}
-              onChange={(e) => setWmSize(Number(e.target.value))}
-              className="mt-2.5 w-full"
-            />
-          </div>
-        </div>
       </section>
-
-      {!loadedImg ? (
-        <Dropzone
-          multiple={false}
-          busy={busy}
-          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*"
-          onFilesSelected={(f) => void handleLoadFile(f)}
-          onTrySample={() => void handleSample()}
-          label="Drop an ID, screenshot, or photo to blur sensitive areas or add a watermark"
-          hint="Draw boxes directly over faces, emails, plates, or card numbers — stays 100% offline"
-        />
-      ) : (
-        <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-bold text-[var(--text)]">
-                Drag across any area below to hide sensitive details ({loadedImg.width}×{loadedImg.height}px)
-              </p>
-              <p className="text-xs text-[var(--text-muted)]">
-                Every pixelation and blur box renders cleanly on full original resolution when exported.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  URL.revokeObjectURL(loadedImg.objectUrl);
-                  setLoadedImg(null);
-                  setSourceFile(null);
-                  setBoxes([]);
-                  setExportInfo(null);
-                }}
-                className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-3.5 text-xs font-semibold text-[var(--text)]"
-              >
-                Change Image
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void handleExportFullRes()}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Protected Image</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="checkerboard-bg flex justify-center overflow-hidden rounded-xl border border-[var(--border)] p-2">
-            <canvas
-              ref={canvasRef}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={onPointerUp}
-              onPointerCancel={onPointerUp}
-              className="max-h-[65vh] w-auto max-w-full cursor-crosshair touch-none rounded-lg"
-            />
-          </div>
-
-          {exportInfo && (
-            <p role="status" className="text-xs font-semibold text-[var(--success)]">
-              {exportInfo}
-            </p>
-          )}
-        </div>
-      )}
-
-      {errorMsg && (
-        <div
-          role="alert"
-          className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
-        >
-          {errorMsg}
-        </div>
-      )}
     </div>
   );
 }

@@ -6,7 +6,6 @@ import {
   buildOutputFilename,
   canvasToBlob,
   createZipArchive,
-  formatBytes,
   generateSampleImageFile,
   loadImageElement,
 } from "@/lib/image-engine";
@@ -30,12 +29,12 @@ function gcd(a: number, b: number): number {
 }
 
 const RATIO_PRESETS = [
-  { label: "16:9 HD / YouTube", w: 1920, h: 1080 },
-  { label: "4:5 Instagram Portrait", w: 1080, h: 1350 },
-  { label: "1:1 Square Post", w: 1080, h: 1080 },
-  { label: "9:16 Reels / Shorts", w: 1080, h: 1920 },
-  { label: "Open Graph (1200×630)", w: 1200, h: 630 },
-  { label: "4:3 Classic Slide", w: 1600, h: 1200 },
+  { label: "16:9 HD", w: 1920, h: 1080 },
+  { label: "4:5 IG Portrait", w: 1080, h: 1350 },
+  { label: "1:1 Square", w: 1080, h: 1080 },
+  { label: "9:16 Reels", w: 1080, h: 1920 },
+  { label: "Open Graph", w: 1200, h: 630 },
+  { label: "4:3 Slide", w: 1600, h: 1200 },
 ];
 
 export function CropSplitWorkbench({
@@ -64,7 +63,7 @@ export function CropSplitWorkbench({
 
   // Grid Splitter state
   const [gridPreset, setGridPreset] = useState<"3x3" | "3x2" | "3x1">("3x3");
-  const [gridSourceUrl, setGridSourceUrl] = useState<string | null>(null);
+  const [gridSourceFile, setGridSourceFile] = useState<File | null>(null);
   const [gridTiles, setGridTiles] = useState<
     { index: number; name: string; blob: Blob; previewUrl: string }[]
   >([]);
@@ -95,12 +94,10 @@ export function CropSplitWorkbench({
   useEffect(() => {
     return () => {
       if (circleImg) URL.revokeObjectURL(circleImg.objectUrl);
-      if (gridSourceUrl) URL.revokeObjectURL(gridSourceUrl);
       for (const t of gridTilesRef.current) URL.revokeObjectURL(t.previewUrl);
     };
-  }, [circleImg, gridSourceUrl]);
+  }, [circleImg]);
 
-  // Render Circle Cropper canvas
   const drawCircleCanvas = useCallback(
     (target: HTMLCanvasElement, sizePx: number) => {
       if (!circleImg) return;
@@ -174,17 +171,14 @@ export function CropSplitWorkbench({
     triggerDownload(blob, buildOutputFilename(circleFile.name, mime, "-circle"));
   };
 
-  // Grid Splitter runner
-  const runGridSplit = async (file: File, preset: "3x3" | "3x2" | "3x1") => {
+  const runGridSplit = useCallback(async (file: File, preset: "3x3" | "3x2" | "3x1") => {
     setGridBusy(true);
     try {
+      setGridSourceFile(file);
       const cols = 3;
       const rows = preset === "3x3" ? 3 : preset === "3x2" ? 2 : 1;
       const loaded = await loadImageElement(file);
       try {
-        if (gridSourceUrl) URL.revokeObjectURL(gridSourceUrl);
-        setGridSourceUrl(URL.createObjectURL(loaded.displayableBlob));
-
         const targetAspect = cols / rows;
         const srcAspect = loaded.width / loaded.height;
         let cropW = loaded.width;
@@ -199,7 +193,7 @@ export function CropSplitWorkbench({
         const tileW = Math.floor(cropW / cols);
         const tileH = Math.floor(cropH / rows);
 
-        for (const t of gridTiles) URL.revokeObjectURL(t.previewUrl);
+        for (const t of gridTilesRef.current) URL.revokeObjectURL(t.previewUrl);
         const nextTiles: { index: number; name: string; blob: Blob; previewUrl: string }[] = [];
 
         let tileNumber = 1;
@@ -241,14 +235,13 @@ export function CropSplitWorkbench({
     } finally {
       setGridBusy(false);
     }
-  };
+  }, []);
 
   const handleSampleGrid = async () => {
     const sample = await generateSampleImageFile("instagram-panorama.png", 1500, 1500);
     await runGridSplit(sample, gridPreset);
   };
 
-  // Ratio math
   const divisor = gcd(ratioW, ratioH);
   const simpW = Math.max(1, Math.round(ratioW / divisor));
   const simpH = Math.max(1, Math.round(ratioH / divisor));
@@ -287,174 +280,193 @@ export function CropSplitWorkbench({
         activeId={activeTab}
         onChange={setActiveTab}
         tabs={[
-          { id: "circle", label: "Circle Avatar Cropper", icon: <Circle className="h-4 w-4" aria-hidden="true" /> },
-          { id: "grid", label: "Instagram Grid Splitter", icon: <Grid className="h-4 w-4" aria-hidden="true" /> },
-          { id: "ratio", label: "Aspect Ratio Calculator", icon: <Calculator className="h-4 w-4" aria-hidden="true" /> },
+          { id: "circle", label: "Circle Avatar", icon: <Circle className="h-4 w-4" aria-hidden="true" /> },
+          { id: "grid", label: "IG Grid Splitter", icon: <Grid className="h-4 w-4" aria-hidden="true" /> },
+          { id: "ratio", label: "Aspect Ratio", icon: <Calculator className="h-4 w-4" aria-hidden="true" /> },
         ]}
       />
 
       {/* PANEL 1: Circle Cropper */}
-      <div role="tabpanel" aria-labelledby="tab-circle" hidden={activeTab !== "circle"} className="space-y-6">
-        <section className="surface-card grid gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-1.5">
-            <label htmlFor={zoomId} className="block text-xs font-semibold text-[var(--text)]">
-              Zoom ({zoom.toFixed(2)}×)
-            </label>
-            <input
-              id={zoomId}
-              type="range"
-              min={0.7}
-              max={2.5}
-              step={0.05}
-              value={zoom}
-              onChange={(e) => setZoom(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={oxId} className="block text-xs font-semibold text-[var(--text)]">
-              Horizontal Pan ({offsetX}%)
-            </label>
-            <input
-              id={oxId}
-              type="range"
-              min={-80}
-              max={80}
-              value={offsetX}
-              onChange={(e) => setOffsetX(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={oyId} className="block text-xs font-semibold text-[var(--text)]">
-              Vertical Pan ({offsetY}%)
-            </label>
-            <input
-              id={oyId}
-              type="range"
-              min={-80}
-              max={80}
-              value={offsetY}
-              onChange={(e) => setOffsetY(Number(e.target.value))}
-              className="w-full"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={bgId} className="block text-xs font-semibold text-[var(--text)]">
-              Corner Matting
-            </label>
-            <CustomSelect
-              id={bgId}
-              name="circle-crop-bg"
-              value={circleBg}
-              onChange={setCircleBg}
-              options={CIRCLE_BG_OPTIONS}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={ringId} className="block text-xs font-semibold text-[var(--text)]">
-              Border Ring ({ringWidth}px) &amp; Color
-            </label>
-            <div className="flex items-center gap-2 pt-1">
-              <input
-                type="color"
-                aria-label="Circle border ring color"
-                value={ringColor}
-                onChange={(e) => setRingColor(e.target.value)}
-                className="h-9 w-11 shrink-0 cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-0.5"
-              />
-              <input
-                id={ringId}
-                type="range"
-                min={0}
-                max={32}
-                value={ringWidth}
-                onChange={(e) => setRingWidth(Number(e.target.value))}
-                className="w-full"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <span className="block text-xs font-semibold text-[var(--text)]">Export Square Diameter</span>
-            <div className="grid grid-cols-3 gap-1.5">
-              {[512, 800, 1200].map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  aria-pressed={circleSize === s}
-                  onClick={() => setCircleSize(s)}
-                  className={`min-h-10 rounded-xl border text-xs font-semibold ${
-                    circleSize === s
-                      ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
-                      : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"
-                  }`}
-                >
-                  {s}px
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
+      <div role="tabpanel" aria-labelledby="tab-circle" hidden={activeTab !== "circle"} className="space-y-4">
         {!circleImg ? (
           <Dropzone
             multiple={false}
             accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*"
             onFilesSelected={(f) => void handleLoadCircle(f)}
             onTrySample={() => void handleSampleCircle()}
-            label="Drop a headshot, logo, or badge to crop into a crisp circle"
+            label="Drop a headshot or logo to crop into a circle"
             hint="Exports transparent circular PNG or WebP avatars locally in your browser"
           />
         ) : (
-          <div className="surface-card flex flex-col items-center gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-            <div className="checkerboard-bg rounded-2xl border border-[var(--border)] p-4">
-              <canvas ref={circleCanvasRef} className="h-56 w-56 rounded-xl sm:h-72 sm:w-72" />
+          <div className="grid items-start gap-6 lg:grid-cols-12">
+            {/* Live Circle Preview First on Mobile */}
+            <div className="surface-card flex flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:order-2 lg:col-span-7">
+              <div className="checkerboard-bg rounded-2xl border border-[var(--border)] p-4">
+                <canvas ref={circleCanvasRef} className="h-56 w-56 rounded-xl sm:h-72 sm:w-72" />
+              </div>
+              <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+                <button
+                  type="button"
+                  onClick={() => void handleDownloadCircle("image/png")}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download PNG ({circleSize}px)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDownloadCircle("image/webp")}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]"
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  <span>Download WebP</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    URL.revokeObjectURL(circleImg.objectUrl);
+                    setCircleImg(null);
+                    setCircleFile(null);
+                  }}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text)]"
+                >
+                  Change Photo
+                </button>
+              </div>
             </div>
-            <div className="flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  URL.revokeObjectURL(circleImg.objectUrl);
-                  setCircleImg(null);
-                  setCircleFile(null);
-                }}
-                className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-4 text-xs font-semibold text-[var(--text)]"
-              >
-                Choose Another Photo
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleDownloadCircle("image/png")}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Circular PNG ({circleSize}px)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleDownloadCircle("image/webp")}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:border-[var(--brand)]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download WebP</span>
-              </button>
-            </div>
+
+            {/* Circle Controls Sidebar */}
+            <section className="surface-card space-y-3.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 lg:sticky lg:top-20 lg:order-1 lg:col-span-5">
+              <h2 className="text-sm font-bold text-[var(--text)] sm:text-base">Circle Crop Controls</h2>
+
+              <div>
+                <label htmlFor={zoomId} className="block text-xs font-semibold text-[var(--text)]">
+                  Zoom ({zoom.toFixed(2)}×)
+                </label>
+                <input
+                  id={zoomId}
+                  type="range"
+                  min={0.7}
+                  max={2.5}
+                  step={0.05}
+                  value={zoom}
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                  className="w-full"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor={oxId} className="block text-xs font-semibold text-[var(--text)]">
+                    Pan X ({offsetX}%)
+                  </label>
+                  <input
+                    id={oxId}
+                    type="range"
+                    min={-80}
+                    max={80}
+                    value={offsetX}
+                    onChange={(e) => setOffsetX(Number(e.target.value))}
+                    className="w-full"
+                  />
+                </div>
+                <div>
+                  <label htmlFor={oyId} className="block text-xs font-semibold text-[var(--text)]">
+                    Pan Y ({offsetY}%)
+                  </label>
+                  <input
+                    id={oyId}
+                    type="range"
+                    min={-80}
+                    max={80}
+                    value={offsetY}
+                    onChange={(e) => setOffsetY(Number(e.target.value))}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor={bgId} className="block text-xs font-semibold text-[var(--text)]">
+                  Corner Matting
+                </label>
+                <CustomSelect
+                  id={bgId}
+                  name="circle-crop-bg"
+                  value={circleBg}
+                  onChange={setCircleBg}
+                  options={CIRCLE_BG_OPTIONS}
+                />
+              </div>
+
+              <div>
+                <label htmlFor={ringId} className="block text-xs font-semibold text-[var(--text)]">
+                  Border Ring ({ringWidth}px) &amp; Color
+                </label>
+                <div className="flex items-center gap-2 pt-1">
+                  <input
+                    type="color"
+                    aria-label="Circle border ring color"
+                    value={ringColor}
+                    onChange={(e) => setRingColor(e.target.value)}
+                    className="h-10 w-11 shrink-0 cursor-pointer rounded-lg border border-[var(--border)] bg-transparent p-0.5"
+                  />
+                  <input
+                    id={ringId}
+                    type="range"
+                    min={0}
+                    max={32}
+                    value={ringWidth}
+                    onChange={(e) => setRingWidth(Number(e.target.value))}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="block text-xs font-semibold text-[var(--text)]">Export Square Size</span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[512, 800, 1200].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={circleSize === s}
+                      onClick={() => setCircleSize(s)}
+                      className={`min-h-10 rounded-xl border text-xs font-semibold ${
+                        circleSize === s
+                          ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
+                          : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)]"
+                      }`}
+                    >
+                      {s}px
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
           </div>
         )}
       </div>
 
       {/* PANEL 2: Instagram Grid Splitter */}
-      <div role="tabpanel" aria-labelledby="tab-grid" hidden={activeTab !== "grid"} className="space-y-6">
-        <section className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div className="space-y-1">
-            <h2 className="text-base font-bold text-[var(--text)]">Grid Layout</h2>
+      <div role="tabpanel" aria-labelledby="tab-grid" hidden={activeTab !== "grid"} className="space-y-4">
+        {gridTiles.length === 0 && (
+          <Dropzone
+            multiple={false}
+            busy={gridBusy}
+            accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*"
+            onFilesSelected={(f) => f[0] && void runGridSplit(f[0], gridPreset)}
+            onTrySample={() => void handleSampleGrid()}
+            label="Drop an image to slice into a 3×3, 3×2, or 3×1 grid"
+            hint="Zero quality loss — slices locally and packages tiles into a single ZIP"
+          />
+        )}
+
+        <section className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+          <div className="space-y-0.5">
+            <h2 className="text-sm font-bold text-[var(--text)] sm:text-base">Grid Layout</h2>
             <p className="text-xs text-[var(--text-muted)]">
-              Splits your photo symmetrically into lossless tiles for Instagram profile grids &amp; carousels.
+              Changes re-slice automatically when a photo is loaded.
             </p>
           </div>
           <div className="w-full sm:w-72">
@@ -465,44 +477,51 @@ export function CropSplitWorkbench({
               id={gridId}
               name="grid-split-preset"
               value={gridPreset}
-              onChange={(v) => setGridPreset(v as "3x3" | "3x2" | "3x1")}
+              onChange={(v) => {
+                const next = v as "3x3" | "3x2" | "3x1";
+                setGridPreset(next);
+                if (gridSourceFile) void runGridSplit(gridSourceFile, next);
+              }}
               options={CROP_GRID_OPTIONS}
             />
           </div>
         </section>
 
-        <Dropzone
-          multiple={false}
-          busy={gridBusy}
-          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*"
-          onFilesSelected={(f) => f[0] && void runGridSplit(f[0], gridPreset)}
-          onTrySample={() => void handleSampleGrid()}
-          label="Drop an image to slice into a 3×3, 3×2, or 3×1 profile grid"
-          hint="Zero quality loss — slices locally and packages tiles into a single ZIP"
-        />
-
         {gridTiles.length > 0 && (
-          <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="surface-card space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-bold text-[var(--text)]">
-                  Generated {gridTiles.length} Seamless Grid Tiles
+                  Generated {gridTiles.length} Grid Tiles
                 </p>
                 <p className="text-xs text-[var(--text-muted)]">
-                  Instagram posting order: upload tile #{gridTiles.length} down to tile #1 so #1 sits top-left.
+                  Post order on Instagram: upload #{gridTiles.length} down to #1 so #1 sits top-left.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={async () => {
-                  const zip = await createZipArchive(gridTiles.map((t) => ({ name: t.name, blob: t.blob })));
-                  triggerDownload(zip, `instagram-grid-${gridPreset}.zip`);
-                }}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
-              >
-                <Archive className="h-4 w-4" aria-hidden="true" />
-                <span>Download All Tiles (ZIP)</span>
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    for (const t of gridTiles) URL.revokeObjectURL(t.previewUrl);
+                    setGridTiles([]);
+                    setGridSourceFile(null);
+                  }}
+                  className="inline-flex min-h-10 items-center rounded-xl border border-[var(--border)] px-3.5 text-xs font-semibold text-[var(--text)]"
+                >
+                  New Image
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const zip = await createZipArchive(gridTiles.map((t) => ({ name: t.name, blob: t.blob })));
+                    triggerDownload(zip, `instagram-grid-${gridPreset}.zip`);
+                  }}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-fg)] hover:bg-[var(--brand-hover)]"
+                >
+                  <Archive className="h-4 w-4" aria-hidden="true" />
+                  <span>Download All (ZIP)</span>
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
@@ -513,14 +532,14 @@ export function CropSplitWorkbench({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={tile.previewUrl} alt={tile.name} className="aspect-square w-full object-cover" />
-                  <div className="flex items-center justify-between px-2.5 py-1.5 text-xs">
+                  <div className="flex items-center justify-between px-2 py-1.5 text-[11px]">
                     <span className="font-mono font-bold text-[var(--brand)]">
-                      #{tile.index} ({formatBytes(tile.blob.size)})
+                      #{tile.index}
                     </span>
                     <button
                       type="button"
                       onClick={() => triggerDownload(tile.blob, tile.name)}
-                      className="font-semibold text-[var(--text)] hover:text-[var(--brand)]"
+                      className="min-h-8 px-1.5 font-semibold text-[var(--text)] hover:text-[var(--brand)]"
                     >
                       Save
                     </button>
@@ -533,9 +552,9 @@ export function CropSplitWorkbench({
       </div>
 
       {/* PANEL 3: Aspect Ratio Calculator */}
-      <div role="tabpanel" aria-labelledby="tab-ratio" hidden={activeTab !== "ratio"} className="space-y-6">
-        <div className="surface-card space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div className="flex flex-wrap gap-2">
+      <div role="tabpanel" aria-labelledby="tab-ratio" hidden={activeTab !== "ratio"} className="space-y-4">
+        <div className="surface-card space-y-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0">
             {RATIO_PRESETS.map((p) => (
               <button
                 key={p.label}
@@ -546,15 +565,15 @@ export function CropSplitWorkbench({
                   setTargetW(p.w);
                   setTargetH(p.h);
                 }}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]"
+                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--brand)]"
               >
-                <Sparkles className="h-3 w-3 text-[var(--brand)]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
                 <span>{p.label}</span>
               </button>
             ))}
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] p-4">
               <h2 className="text-sm font-bold text-[var(--text)]">Source Dimensions</h2>
               <div className="grid grid-cols-2 gap-3">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { RefreshCw, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import {
   compressOrConvertImage,
   generateSampleImageFile,
@@ -9,8 +9,8 @@ import {
   type ProcessedImage,
 } from "@/lib/image-engine";
 import { revokeProcessedUrls } from "@/lib/download";
-import { CustomSelect } from "./CustomSelect";
 import { COMPRESSION_MODE_OPTIONS, COMPRESS_FORMAT_OPTIONS } from "@/lib/select-options";
+import { CustomSelect } from "./CustomSelect";
 import { Dropzone } from "./Dropzone";
 import { ProcessedResultsList } from "./ProcessedResultsList";
 
@@ -31,6 +31,7 @@ export function CompressWorkbench({
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const resultsRef = useRef<ProcessedImage[]>([]);
+  const skipAutoRunRef = useRef(true);
 
   const modeId = useId();
   const targetId = useId();
@@ -75,7 +76,22 @@ export function CompressWorkbench({
     [maxWidth, mode, outputFormat, quality, targetKb],
   );
 
+  // Auto-reprocess cleanly when user adjusts settings after files are loaded
+  useEffect(() => {
+    if (skipAutoRunRef.current) {
+      skipAutoRunRef.current = false;
+      return;
+    }
+    if (sourceFiles.length === 0) return;
+    const timer = setTimeout(() => {
+      void processFiles(sourceFiles);
+    }, 240);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, targetKb, quality, outputFormat, maxWidth]);
+
   const handleNewFiles = (files: File[]) => {
+    skipAutoRunRef.current = false;
     const merged = [...sourceFiles, ...files];
     setSourceFiles(merged);
     void processFiles(merged);
@@ -108,152 +124,180 @@ export function CompressWorkbench({
     setSourceFiles((prev) => prev.filter((_, i) => i !== idx));
   };
 
-  return (
-    <div className="space-y-6">
-      <section
-        aria-label="Compression Settings"
-        className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
-      >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[var(--text)]">
-            <SlidersHorizontal className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
-            <span>Compression Controls</span>
-          </h2>
-          {sourceFiles.length > 0 && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void processFiles(sourceFiles)}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--brand)] hover:opacity-90 disabled:opacity-60"
-            >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Re-apply Settings</span>
-            </button>
-          )}
+  const hasFiles = sourceFiles.length > 0;
+
+  const settingsCard = (
+    <section
+      aria-label="Compression Settings"
+      className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
+    >
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-bold text-[var(--text)] sm:text-base">
+          <SlidersHorizontal className="h-4 w-4 text-[var(--brand)]" aria-hidden="true" />
+          <span>Compression Options</span>
+        </h2>
+        {hasFiles && (
+          <span className="text-[11px] font-semibold text-[var(--brand)]">
+            {busy ? "Updating..." : "Live auto-update"}
+          </span>
+        )}
+      </div>
+
+      <div className={`grid gap-3.5 ${hasFiles ? "grid-cols-1" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
+        <div className="space-y-1.5">
+          <label htmlFor={modeId} className="block text-xs font-semibold text-[var(--text)]">
+            Compression Mode
+          </label>
+          <CustomSelect
+            id={modeId}
+            name="compression-mode"
+            value={mode}
+            onChange={(val) => setMode(val as "target" | "quality")}
+            options={COMPRESSION_MODE_OPTIONS}
+          />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {mode === "target" ? (
           <div className="space-y-1.5">
-            <label htmlFor={modeId} className="block text-xs font-semibold text-[var(--text)]">
-              Compression Mode
-            </label>
-            <CustomSelect
-              id={modeId}
-              name="compression-mode"
-              value={mode}
-              onChange={(val) => setMode(val as "target" | "quality")}
-              options={COMPRESSION_MODE_OPTIONS}
-            />
-          </div>
-
-          {mode === "target" ? (
-            <div className="space-y-1.5">
-              <label htmlFor={targetId} className="block text-xs font-semibold text-[var(--text)]">
-                Target Max Size (KB)
-              </label>
-              <input
-                id={targetId}
-                type="number"
-                min={5}
-                max={10240}
-                value={targetKb}
-                onChange={(e) => setTargetKb(Number(e.target.value) || 50)}
-                className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
-              />
-            </div>
-          ) : (
-            <div className="space-y-1.5">
-              <label htmlFor={qualityId} className="block text-xs font-semibold text-[var(--text)]">
-                Quality ({quality}%)
-              </label>
-              <input
-                id={qualityId}
-                type="range"
-                min={10}
-                max={100}
-                value={quality}
-                onChange={(e) => setQuality(Number(e.target.value))}
-                className="mt-2 w-full"
-              />
-            </div>
-          )}
-
-          <div className="space-y-1.5">
-            <label htmlFor={formatId} className="block text-xs font-semibold text-[var(--text)]">
-              Output Format
-            </label>
-            <CustomSelect
-              id={formatId}
-              name="compress-output-format"
-              value={outputFormat}
-              onChange={(val) => setOutputFormat(val as OutputFormat)}
-              options={COMPRESS_FORMAT_OPTIONS}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor={maxWidthId} className="block text-xs font-semibold text-[var(--text)]">
-              Max Width (px, optional)
+            <label htmlFor={targetId} className="block text-xs font-semibold text-[var(--text)]">
+              Target Max Size (KB)
             </label>
             <input
-              id={maxWidthId}
+              id={targetId}
               type="number"
-              min={64}
-              max={8000}
-              placeholder="e.g. 1600"
-              value={maxWidth}
-              onChange={(e) => setMaxWidth(e.target.value)}
+              min={5}
+              max={10240}
+              value={targetKb}
+              onChange={(e) => setTargetKb(Number(e.target.value) || 50)}
               className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
             />
           </div>
-        </div>
-
-        {mode === "target" && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs text-[var(--text-muted)]">Quick KB presets:</span>
-            {[20, 50, 100, 200, 500, 1024].map((kb) => (
-              <button
-                key={kb}
-                type="button"
-                onClick={() => setTargetKb(kb)}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  targetKb === kb
-                    ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
-                    : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] hover:border-[var(--brand)]"
-                }`}
-              >
-                {kb >= 1024 ? "1 MB" : `${kb} KB`}
-              </button>
-            ))}
+        ) : (
+          <div className="space-y-1.5">
+            <label htmlFor={qualityId} className="block text-xs font-semibold text-[var(--text)]">
+              Quality ({quality}%)
+            </label>
+            <input
+              id={qualityId}
+              type="range"
+              min={10}
+              max={100}
+              value={quality}
+              onChange={(e) => setQuality(Number(e.target.value))}
+              className="w-full"
+            />
           </div>
         )}
-      </section>
 
-      <Dropzone
-        busy={busy}
-        onFilesSelected={handleNewFiles}
-        onTrySample={handleSample}
-        label={
-          mode === "target"
-            ? `Drop images to compress under ${targetKb >= 1024 ? "1 MB" : `${targetKb} KB`}`
-            : "Drop images to compress with your quality preset"
-        }
-      />
+        <div className="space-y-1.5">
+          <label htmlFor={formatId} className="block text-xs font-semibold text-[var(--text)]">
+            Output Format
+          </label>
+          <CustomSelect
+            id={formatId}
+            name="compress-output-format"
+            value={outputFormat}
+            onChange={(val) => setOutputFormat(val as OutputFormat)}
+            options={COMPRESS_FORMAT_OPTIONS}
+          />
+        </div>
 
-      {errorMsg && (
-        <div
-          role="alert"
-          className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
-        >
-          {errorMsg}
+        <div className="space-y-1.5">
+          <label htmlFor={maxWidthId} className="block text-xs font-semibold text-[var(--text)]">
+            Max Width (px, optional)
+          </label>
+          <input
+            id={maxWidthId}
+            type="number"
+            min={64}
+            max={8000}
+            placeholder="e.g. 1600"
+            value={maxWidth}
+            onChange={(e) => setMaxWidth(e.target.value)}
+            className="min-h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--text)]"
+          />
+        </div>
+      </div>
+
+      {mode === "target" && (
+        <div className="mt-3.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <span className="shrink-0 text-xs font-medium text-[var(--text-muted)]">Presets:</span>
+          {[20, 50, 100, 200, 500, 1024].map((kb) => (
+            <button
+              key={kb}
+              type="button"
+              aria-pressed={targetKb === kb}
+              onClick={() => setTargetKb(kb)}
+              className={`min-h-9 shrink-0 rounded-xl border px-3 text-xs font-semibold transition-colors ${
+                targetKb === kb
+                  ? "border-[var(--brand)] bg-[var(--accent-soft)] text-[var(--brand)]"
+                  : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text)] hover:border-[var(--brand)]"
+              }`}
+            >
+              {kb >= 1024 ? "1 MB" : `${kb} KB`}
+            </button>
+          ))}
         </div>
       )}
+    </section>
+  );
 
-      <ProcessedResultsList
-        results={results}
-        onClear={handleClear}
-        onRemoveItem={handleRemove}
-      />
+  if (!hasFiles) {
+    return (
+      <div className="space-y-4">
+        <Dropzone
+          busy={busy}
+          onFilesSelected={handleNewFiles}
+          onTrySample={handleSample}
+          label={
+            mode === "target"
+              ? `Drop images to compress under ${targetKb >= 1024 ? "1 MB" : `${targetKb} KB`}`
+              : "Drop images to compress with your quality preset"
+          }
+        />
+
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        {settingsCard}
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-12">
+      <div className="space-y-4 lg:order-2 lg:col-span-8">
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[var(--danger)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--danger)]"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        <ProcessedResultsList
+          results={results}
+          onClear={handleClear}
+          onRemoveItem={handleRemove}
+        />
+
+        <Dropzone
+          compact
+          busy={busy}
+          onFilesSelected={handleNewFiles}
+        />
+      </div>
+
+      <div className="lg:sticky lg:top-20 lg:order-1 lg:col-span-4">
+        {settingsCard}
+      </div>
     </div>
   );
 }
