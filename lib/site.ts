@@ -16,7 +16,8 @@ export function getSiteUrl(): string {
   return "http://localhost:3000";
 }
 
-export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "";
+export const GSC_VERIFICATION =
+  process.env.NEXT_PUBLIC_GSC_VERIFICATION || "s16r-T6q2iwNZ1pet4q_f71kyG0eC6C9ABl_MX6D6mo";
 
 export const PRIMARY_NAV = [
   { href: "/compress", label: "Compress" },
