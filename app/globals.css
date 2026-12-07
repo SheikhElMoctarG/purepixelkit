@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #f8fafc;
+  --bg-dark: #0b1120;
+  --surface-light: #ffffff;
+  --surface-dark: #111a2e;
+  --surface-muted-light: #f1f5f9;
+  --surface-muted-dark: #18233c;
+  --text-light: #0f172a;
+  --text-dark: #f1f5f9;
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+  --border-light: #cbd5e1;
+  --border-dark: #2c3a57;
+  --brand-light: #1d4ed8;
+  --brand-dark: #60a5fa;
+  --brand-hover-light: #1e40af;
+  --brand-hover-dark: #93c5fd;
+  --brand-fg-light: #ffffff;
+  --brand-fg-dark: #071326;
+  --accent-soft-light: #dbeafe;
+  --accent-soft-dark: #172a4f;
+  --success-light: #15803d;
+  --success-dark: #4ade80;
+  --warning-light: #b45309;
+  --warning-dark: #fbbf24;
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-fg: var(--brand-fg-light);
+  --accent-soft: var(--accent-soft-light);
+  --success: var(--success-light);
+  --warning: var(--warning-light);
+  --danger: var(--danger-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --border: var(--border-dark);
+    --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-fg: var(--brand-fg-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --success: var(--success-dark);
+    --warning: var(--warning-dark);
+    --danger: var(--danger-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-fg: light-dark(var(--brand-fg-light), var(--brand-fg-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+  }
+
+  accent-color: var(--brand);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --surface-muted: var(--surface-muted-dark);
+  --text: var(--text-dark);
+  --text-muted: var(--text-muted-dark);
+  --border: var(--border-dark);
+  --brand: var(--brand-dark);
+  --brand-hover: var(--brand-hover-dark);
+  --brand-fg: var(--brand-fg-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --success: var(--success-dark);
+  --warning: var(--warning-dark);
+  --danger: var(--danger-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --text: var(--text-light);
+  --text-muted: var(--text-muted-light);
+  --border: var(--border-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-fg: var(--brand-fg-light);
+  --accent-soft: var(--accent-soft-light);
+  --success: var(--success-light);
+  --warning: var(--warning-light);
+  --danger: var(--danger-light);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-block-size: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2.5px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fluid-h1 {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.fluid-h2 {
+  font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.95rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Native <details> FAQ accordion with accessible custom marker */
+.faq-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.faq-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-details summary::before {
+  content: "";
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  margin-inline-end: 0.15rem;
+}
+
+.faq-details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-details summary::before {
+    transition: transform 0.2s ease;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .faq-details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+      transition: block-size 0.25s ease, content-visibility 0.25s ease, display 0.25s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .faq-details:not([open])::details-content {
+      block-size: 0;
+    }
+  }
+}
+
+/* Transparency checkerboard for image preview canvases */
+.checkerboard-bg {
+  background-image:
+    linear-gradient(45deg, rgba(148, 163, 184, 0.2) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(148, 163, 184, 0.2) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.2) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.2) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@media (forced-colors: active) {
+  .surface-card,
+  .site-header-bar {
+    border: 1px solid CanvasText !important;
+  }
+
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}

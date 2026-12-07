@@ -1,0 +1,34 @@
+export const SITE_NAME = "PurePixelKit";
+export const SITE_TAGLINE = "Fast, Private Browser-Based Image & Media Tools";
+export const SITE_DESCRIPTION =
+  "Compress images to exact KB limits, convert WebP/PNG/JPG/AVIF/SVG, resize for YouTube, Instagram, Shopify & passports, strip EXIF metadata, and generate favicons & QR codes — 100% locally in your browser.";
+
+export function getSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
+export const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION || "";
+
+export const PRIMARY_NAV = [
+  { href: "/compress", label: "Compress" },
+  { href: "/convert", label: "Convert" },
+  { href: "/resize", label: "Resize" },
+  { href: "/metadata", label: "Strip EXIF" },
+  { href: "/tools", label: "All Tools" },
+  { href: "/guides", label: "Guides" },
+] as const;
+
+export const EXTRA_TOOLS_NAV = [
+  { href: "/favicon-generator", label: "Favicon Generator" },
+  { href: "/qr-code", label: "QR Code Studio" },
+  { href: "/color-tools", label: "Palette & Contrast" },
+] as const;
