@@ -25,6 +25,48 @@ const CORE_HUBS = [
     category: "Core Hub",
   },
   {
+    href: "/heic-converter",
+    title: "iPhone HEIC to JPG & PNG",
+    description: "Batch-convert Apple .HEIC and .HEIF photos to JPG, PNG, or WebP offline.",
+    category: "Core Hub",
+  },
+  {
+    href: "/pdf-tools",
+    title: "PDF & Images Toolkit",
+    description: "Combine images into PDF, render PDF to PNG/JPG, and merge or split PDFs.",
+    category: "Core Hub",
+  },
+  {
+    href: "/remove-background",
+    title: "AI Background Remover (HD)",
+    description: "Erase backgrounds cleanly via local ONNX WebAssembly — zero watermarks.",
+    category: "Core Hub",
+  },
+  {
+    href: "/redact-watermark",
+    title: "Privacy Blur, Redact & Watermark",
+    description: "Pixelate faces, IDs, or cards permanently and stamp repeating watermarks.",
+    category: "Core Hub",
+  },
+  {
+    href: "/screenshot-beautifier",
+    title: "Screenshot Beautifier & Mockup",
+    description: "Wrap captures in macOS frames, gradient backdrops, and soft shadows.",
+    category: "Core Hub",
+  },
+  {
+    href: "/crop-split",
+    title: "Circle Cropper, Grid & Aspect Ratio",
+    description: "Circular PNG avatars, Instagram 3×3 grid slicer, and W:H ratio math.",
+    category: "Core Hub",
+  },
+  {
+    href: "/svg-base64",
+    title: "SVG Optimizer & Image ↔ Base64",
+    description: "Minify vector markup and encode/decode CSS/HTML Base64 Data URIs.",
+    category: "Core Hub",
+  },
+  {
     href: "/metadata",
     title: "EXIF Metadata Inspector & Stripper",
     description: "View hidden GPS/camera EXIF tags and strip them permanently offline.",
@@ -56,7 +98,9 @@ export function ToolsDirectoryClient({
   presets: ProgrammaticToolPage[];
 }) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<"all" | "compress" | "convert" | "resize">("all");
+  const [filter, setFilter] = useState<"all" | "compress" | "convert" | "resize" | "utility">(
+    "all",
+  );
   const searchId = useId();
 
   const filteredPresets = useMemo(() => {
@@ -100,6 +144,7 @@ export function ToolsDirectoryClient({
               { id: "compress", label: "Target KB" },
               { id: "convert", label: "Converters" },
               { id: "resize", label: "Platform Sizes" },
+              { id: "utility", label: "PDF, HEIC & Creative" },
             ] as const
           ).map((btn) => (
             <button

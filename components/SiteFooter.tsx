@@ -43,6 +43,41 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/heic-converter" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  HEIC to JPG / PNG
+                </Link>
+              </li>
+              <li>
+                <Link href="/pdf-tools" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  PDF &amp; Image Toolkit
+                </Link>
+              </li>
+              <li>
+                <Link href="/remove-background" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  AI Background Remover
+                </Link>
+              </li>
+              <li>
+                <Link href="/redact-watermark" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  Blur &amp; Watermark
+                </Link>
+              </li>
+              <li>
+                <Link href="/screenshot-beautifier" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  Screenshot Mockup
+                </Link>
+              </li>
+              <li>
+                <Link href="/crop-split" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  Circle &amp; Grid Split
+                </Link>
+              </li>
+              <li>
+                <Link href="/svg-base64" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  SVG &amp; Base64
+                </Link>
+              </li>
+              <li>
                 <Link href="/metadata" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
                   EXIF Inspector & Stripper
                 </Link>
@@ -96,13 +131,23 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/resize-for-shopify-product" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
-                  Shopify Product Resizer
+                <Link href="/heic-to-jpg" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  HEIC to JPG Converter
+                </Link>
+              </li>
+              <li>
+                <Link href="/jpg-to-pdf" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  JPG to PDF Converter
+                </Link>
+              </li>
+              <li>
+                <Link href="/remove-background-free" className="text-[var(--text-muted)] hover:text-[var(--brand)]">
+                  Remove Background HD
                 </Link>
               </li>
               <li>
                 <Link href="/tools" className="font-medium text-[var(--brand)] hover:underline">
-                  Browse All 45+ Tools →
+                  Browse All 65+ Tools →
                 </Link>
               </li>
             </ul>

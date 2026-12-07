@@ -70,6 +70,25 @@ export function buildOutputFilename(originalName: string, mime: string, suffix =
   return `${safeBase}${suffix}.${ext}`;
 }
 
+export function isHeicLikeFile(file: Blob): boolean {
+  const mime = (file.type || "").toLowerCase();
+  if (mime === "image/heic" || mime === "image/heif") return true;
+  if ("name" in file && typeof (file as File).name === "string") {
+    return /\.(heic|heif)$/i.test((file as File).name);
+  }
+  return false;
+}
+
+export async function decodeHeicBlobIfNeeded(file: Blob): Promise<{ blob: Blob; wasHeic: boolean }> {
+  if (typeof window === "undefined") return { blob: file, wasHeic: false };
+  const namedHeic = isHeicLikeFile(file);
+  const { isHeic, heicTo } = await import("heic-to/next");
+  const detectedHeic = namedHeic || (file instanceof File ? await isHeic(file).catch(() => false) : false);
+  if (!detectedHeic) return { blob: file, wasHeic: false };
+  const decoded = await heicTo({ blob: file, type: "image/png" });
+  return { blob: decoded, wasHeic: true };
+}
+
 export async function loadImageElement(
   file: Blob,
   svgScale = 1,
@@ -78,12 +97,15 @@ export async function loadImageElement(
   width: number;
   height: number;
   objectUrl: string;
+  displayableBlob: Blob;
+  wasHeic: boolean;
 }> {
-  const isSvg = file.type === "image/svg+xml";
-  let sourceBlob = file;
+  const { blob: decodedBlob, wasHeic } = await decodeHeicBlobIfNeeded(file);
+  let sourceBlob = decodedBlob;
+  const isSvg = sourceBlob.type === "image/svg+xml";
 
   if (isSvg) {
-    const svgText = await file.text();
+    const svgText = await sourceBlob.text();
     const parser = new DOMParser();
     const doc = parser.parseFromString(svgText, "image/svg+xml");
     const svgEl = doc.documentElement;
@@ -118,6 +140,8 @@ export async function loadImageElement(
         width: img.naturalWidth || img.width || 800,
         height: img.naturalHeight || img.height || 600,
         objectUrl,
+        displayableBlob: sourceBlob,
+        wasHeic,
       });
     };
     img.onerror = () => {
@@ -218,14 +242,18 @@ export async function compressOrConvertImage(
     suffix?: string;
   },
 ): Promise<ProcessedImage> {
-  const { img, width: origW, height: origH, objectUrl } = await loadImageElement(
-    file,
-    options.svgScale ?? 1,
-  );
-  const originalUrl = URL.createObjectURL(file);
+  const {
+    img,
+    width: origW,
+    height: origH,
+    objectUrl,
+    displayableBlob,
+    wasHeic,
+  } = await loadImageElement(file, options.svgScale ?? 1);
+  const originalUrl = URL.createObjectURL(displayableBlob);
 
   try {
-    let targetMime = resolveOutputMime(file.type, options.outputFormat);
+    let targetMime = resolveOutputMime(wasHeic ? "image/jpeg" : file.type, options.outputFormat);
     const supported = await detectFormatSupport(targetMime);
     let note: string | undefined;
     if (!supported && targetMime === "image/avif") {
@@ -353,11 +381,18 @@ export async function resizeImageExact(
     backgroundColor: string;
   },
 ): Promise<ProcessedImage> {
-  const { img, width: origW, height: origH, objectUrl } = await loadImageElement(file, 1);
-  const originalUrl = URL.createObjectURL(file);
+  const {
+    img,
+    width: origW,
+    height: origH,
+    objectUrl,
+    displayableBlob,
+    wasHeic,
+  } = await loadImageElement(file, 1);
+  const originalUrl = URL.createObjectURL(displayableBlob);
 
   try {
-    let targetMime = resolveOutputMime(file.type, options.outputFormat);
+    let targetMime = resolveOutputMime(wasHeic ? "image/jpeg" : file.type, options.outputFormat);
     if (targetMime === "image/avif" && !(await detectFormatSupport("image/avif"))) {
       targetMime = "image/webp";
     }

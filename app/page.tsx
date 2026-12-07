@@ -2,12 +2,19 @@ import Link from "next/link";
 import {
   ArrowRightLeft,
   CheckCircle2,
+  Circle,
   Compass,
+  Eraser,
+  FileCode2,
+  FileText,
+  Frame,
   Maximize2,
   Palette,
   QrCode,
+  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
+  Smartphone,
   Sparkles,
   Zap,
 } from "lucide-react";
@@ -19,6 +26,7 @@ import {
   CONVERT_PAGES,
   EDITORIAL_GUIDES,
   RESIZE_PAGES,
+  UTILITY_PAGES,
 } from "@/lib/seo-catalog";
 import { SITE_NAME, getSiteUrl } from "@/lib/site";
 
@@ -40,6 +48,48 @@ const CORE_TOOL_CARDS = [
     title: "Social & Store Resizer",
     desc: "Instant presets for YouTube, Instagram, LinkedIn, Shopify, Amazon & US Passports.",
     icon: Maximize2,
+  },
+  {
+    href: "/heic-converter",
+    title: "HEIC to JPG / PNG",
+    desc: "Batch-convert Apple iPhone .HEIC and .HEIF photos to JPG, PNG, or WebP locally.",
+    icon: Smartphone,
+  },
+  {
+    href: "/pdf-tools",
+    title: "PDF & Images Toolkit",
+    desc: "Convert JPG/PNG to PDF, render PDF to PNG/JPG, and merge or split PDFs offline.",
+    icon: FileText,
+  },
+  {
+    href: "/remove-background",
+    title: "AI Background Remover",
+    desc: "Erase backgrounds cleanly in full HD inside your browser with zero watermarks.",
+    icon: Eraser,
+  },
+  {
+    href: "/redact-watermark",
+    title: "Blur, Redact & Watermark",
+    desc: "Pixelate sensitive card numbers or faces and stamp custom text watermarks.",
+    icon: ShieldAlert,
+  },
+  {
+    href: "/screenshot-beautifier",
+    title: "Screenshot Beautifier",
+    desc: "Frame screenshots with macOS window bars, gradients, and soft studio shadows.",
+    icon: Frame,
+  },
+  {
+    href: "/crop-split",
+    title: "Circle Crop & IG Grid",
+    desc: "Circular PNG avatars, 3×3 Instagram grid splitter, and aspect ratio math.",
+    icon: Circle,
+  },
+  {
+    href: "/svg-base64",
+    title: "SVG Optimizer & Base64",
+    desc: "Minify vector SVG markup and convert images to Base64 Data URIs instantly.",
+    icon: FileCode2,
   },
   {
     href: "/metadata",
@@ -67,8 +117,8 @@ const CORE_TOOL_CARDS = [
   },
   {
     href: "/tools",
-    title: "Browse All 45+ Presets",
-    desc: "Search dedicated pages for every target KB limit, file format, and platform size.",
+    title: "Browse All 65+ Presets",
+    desc: "Search dedicated pages for every target KB limit, PDF/HEIC task, and platform size.",
     icon: Compass,
   },
 ];
@@ -169,7 +219,7 @@ export default function HomePage() {
             </p>
           </div>
           <Link href="/tools" className="text-sm font-semibold text-[var(--brand)] hover:underline">
-            Explore all 45+ presets →
+            Explore all 65+ presets →
           </Link>
         </div>
 
@@ -198,7 +248,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="popular-presets-heading" className="mb-14 grid gap-6 lg:grid-cols-3">
+      <section aria-labelledby="popular-presets-heading" className="mb-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
           <h2 id="popular-presets-heading" className="text-base font-bold text-[var(--text)]">
             Exact Target-KB Compressors
@@ -244,6 +294,24 @@ export default function HomePage() {
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             {RESIZE_PAGES.slice(0, 6).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="text-[var(--text)] hover:text-[var(--brand)] hover:underline">
+                  {p.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <h2 className="text-base font-bold text-[var(--text)]">
+            PDF, HEIC, Cutout &amp; Dev Presets
+          </h2>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
+            Convert iPhone photos, build PDFs &amp; edit mockups offline.
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {UTILITY_PAGES.slice(0, 6).map((p) => (
               <li key={p.slug}>
                 <Link href={`/${p.slug}`} className="text-[var(--text)] hover:text-[var(--brand)] hover:underline">
                   {p.title} →

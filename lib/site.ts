@@ -25,13 +25,20 @@ export const GA_MEASUREMENT_ID =
 export const PRIMARY_NAV = [
   { href: "/compress", label: "Compress" },
   { href: "/convert", label: "Convert" },
-  { href: "/resize", label: "Resize" },
-  { href: "/metadata", label: "Strip EXIF" },
+  { href: "/heic-converter", label: "HEIC" },
+  { href: "/pdf-tools", label: "PDF" },
+  { href: "/remove-background", label: "Remove BG" },
   { href: "/tools", label: "All Tools" },
   { href: "/guides", label: "Guides" },
 ] as const;
 
 export const EXTRA_TOOLS_NAV = [
+  { href: "/resize", label: "Image Resizer" },
+  { href: "/redact-watermark", label: "Blur & Watermark" },
+  { href: "/screenshot-beautifier", label: "Screenshot Mockup" },
+  { href: "/crop-split", label: "Circle & Grid Split" },
+  { href: "/svg-base64", label: "SVG & Base64" },
+  { href: "/metadata", label: "EXIF Stripper" },
   { href: "/favicon-generator", label: "Favicon Generator" },
   { href: "/qr-code", label: "QR Code Studio" },
   { href: "/color-tools", label: "Palette & Contrast" },

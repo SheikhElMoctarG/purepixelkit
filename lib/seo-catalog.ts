@@ -1,4 +1,5 @@
 import type { OutputFormat } from "./image-engine";
+import { UTILITY_PAGES, type UtilityPresetPage } from "./seo-utilities";
 
 export interface FaqItem {
   question: string;
@@ -56,7 +57,13 @@ export interface ResizePresetPage {
   faqs: FaqItem[];
 }
 
-export type ProgrammaticToolPage = CompressPresetPage | ConvertPresetPage | ResizePresetPage;
+export type ProgrammaticToolPage =
+  | CompressPresetPage
+  | ConvertPresetPage
+  | ResizePresetPage
+  | UtilityPresetPage;
+
+export { UTILITY_PAGES, type UtilityPresetPage };
 
 export interface EditorialGuide {
   slug: string;
@@ -1236,6 +1243,7 @@ export const ALL_PROGRAMMATIC_PAGES: ProgrammaticToolPage[] = [
   ...COMPRESS_PAGES,
   ...CONVERT_PAGES,
   ...RESIZE_PAGES,
+  ...UTILITY_PAGES,
 ];
 
 export function getProgrammaticPageBySlug(slug: string): ProgrammaticToolPage | undefined {

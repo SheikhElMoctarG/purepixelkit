@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackgroundRemovalWorkbench } from "@/components/BackgroundRemovalWorkbench";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CompressWorkbench } from "@/components/CompressWorkbench";
 import { ConvertWorkbench } from "@/components/ConvertWorkbench";
+import { CropSplitWorkbench } from "@/components/CropSplitWorkbench";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { HeicWorkbench } from "@/components/HeicWorkbench";
+import { PdfWorkbench } from "@/components/PdfWorkbench";
+import { RedactWatermarkWorkbench } from "@/components/RedactWatermarkWorkbench";
 import { ResizeWorkbench } from "@/components/ResizeWorkbench";
+import { ScreenshotBeautifierWorkbench } from "@/components/ScreenshotBeautifierWorkbench";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
+import { SvgBase64Workbench } from "@/components/SvgBase64Workbench";
 import {
   ALL_PROGRAMMATIC_PAGES,
   COMPRESS_PAGES,
   CONVERT_PAGES,
   RESIZE_PAGES,
+  UTILITY_PAGES,
   getProgrammaticPageBySlug,
 } from "@/lib/seo-catalog";
 
@@ -55,14 +63,18 @@ export default async function ProgrammaticToolPage({
       ? { label: "Compress", href: "/compress" }
       : page.kind === "convert"
         ? { label: "Convert", href: "/convert" }
-        : { label: "Resize", href: "/resize" };
+        : page.kind === "resize"
+          ? { label: "Resize", href: "/resize" }
+          : { label: page.parentLabel, href: page.parentHref };
 
   const siblings = (
     page.kind === "compress"
       ? COMPRESS_PAGES
       : page.kind === "convert"
         ? CONVERT_PAGES
-        : RESIZE_PAGES
+        : page.kind === "resize"
+          ? RESIZE_PAGES
+          : UTILITY_PAGES
   )
     .filter((item) => item.slug !== page.slug)
     .slice(0, 6);
@@ -110,6 +122,35 @@ export default async function ProgrammaticToolPage({
           initialFit={page.defaultFit}
           initialFormat={page.recommendedFormat}
         />
+      )}
+
+      {page.kind === "utility" && (
+        <>
+          {page.utilityType === "heic-jpg" && <HeicWorkbench initialTargetFormat="image/jpeg" />}
+          {page.utilityType === "heic-png" && <HeicWorkbench initialTargetFormat="image/png" />}
+          {page.utilityType === "heic-webp" && <HeicWorkbench initialTargetFormat="image/webp" />}
+          {page.utilityType === "img-to-pdf" && <PdfWorkbench initialTab="img2pdf" />}
+          {page.utilityType === "pdf-to-jpg" && (
+            <PdfWorkbench initialTab="pdf2img" initialImageFormat="image/jpeg" />
+          )}
+          {page.utilityType === "pdf-to-png" && (
+            <PdfWorkbench initialTab="pdf2img" initialImageFormat="image/png" />
+          )}
+          {page.utilityType === "merge-pdf" && (
+            <PdfWorkbench initialTab="merge-split" initialSplitMode="merge" />
+          )}
+          {page.utilityType === "split-pdf" && (
+            <PdfWorkbench initialTab="merge-split" initialSplitMode="extract" />
+          )}
+          {page.utilityType === "redact" && <RedactWatermarkWorkbench />}
+          {page.utilityType === "beautifier" && <ScreenshotBeautifierWorkbench />}
+          {page.utilityType === "circle-crop" && <CropSplitWorkbench initialTab="circle" />}
+          {page.utilityType === "grid-split" && <CropSplitWorkbench initialTab="grid" />}
+          {page.utilityType === "aspect-ratio" && <CropSplitWorkbench initialTab="ratio" />}
+          {page.utilityType === "svg-opt" && <SvgBase64Workbench initialTab="svg" />}
+          {page.utilityType === "img-base64" && <SvgBase64Workbench initialTab="base64" />}
+          {page.utilityType === "remove-bg" && <BackgroundRemovalWorkbench />}
+        </>
       )}
 
       {/* Structured Specs / Comparison / Use-Case Value Section */}
@@ -172,6 +213,22 @@ export default async function ProgrammaticToolPage({
           <div className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-2">
             <h2 className="text-base font-bold text-[var(--text)]">
               Official {page.platform} Image Specifications
+            </h2>
+            <dl className="mt-3 divide-y divide-[var(--border)] text-sm">
+              {page.specs.map((spec) => (
+                <div key={spec.label} className="flex flex-wrap items-center justify-between gap-4 py-2.5">
+                  <dt className="text-[var(--text-muted)]">{spec.label}</dt>
+                  <dd className="font-semibold text-[var(--text)]">{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {page.kind === "utility" && (
+          <div className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-2">
+            <h2 className="text-base font-bold text-[var(--text)]">
+              Tool Capabilities &amp; Privacy Guarantees
             </h2>
             <dl className="mt-3 divide-y divide-[var(--border)] text-sm">
               {page.specs.map((spec) => (
