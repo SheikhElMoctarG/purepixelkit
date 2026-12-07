@@ -5,7 +5,7 @@ import { MetadataWorkbench } from "@/components/MetadataWorkbench";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "EXIF Metadata Viewer & Privacy Stripper Online | PurePixelKit",
+  title: "EXIF Metadata Viewer & Stripper | PurePixelKit",
   description:
     "Inspect hidden camera, GPS location, lens, and timestamp EXIF tags in photos and strip all metadata cleanly 100% locally in your browser.",
   alternates: { canonical: "/metadata" },

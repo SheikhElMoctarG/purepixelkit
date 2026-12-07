@@ -6,9 +6,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Free HD AI Background Remover in Browser (No Watermark) | PurePixelKit",
+  title: "Free HD AI Background Remover (No Watermark) | PurePixelKit",
   description:
-    "Remove backgrounds from portraits, products, and logos at full HD inside your browser using local ONNX WebAssembly — zero image uploads and zero watermarks.",
+    "Remove backgrounds from portraits, products, and logos at full HD inside your browser using local ONNX AI — zero uploads and zero watermarks.",
   alternates: { canonical: "/remove-background" },
 };
 

@@ -4,8 +4,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Contact ${SITE_NAME}`,
-  description: `Request a new image preset, report a bug, or get support for ${SITE_NAME}.`,
+  title: `Contact & Feature Requests | ${SITE_NAME}`,
+  description: `Request a new image or PDF preset, suggest a developer utility, report a bug, or contact ${SITE_NAME} for browser media toolkit support.`,
   alternates: { canonical: "/contact" },
 };
 

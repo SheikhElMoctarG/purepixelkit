@@ -42,7 +42,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "HEIC Converter",
     parentHref: "/heic-converter",
     title: "HEIC to JPG Converter",
-    metaTitle: "HEIC to JPG Converter Online Free (No Upload) | PurePixelKit",
+    metaTitle: "HEIC to JPG Converter Free (No Upload) | PurePixelKit",
     metaDescription:
       "Convert iPhone .HEIC and .HEIF photos to universal JPG offline inside your browser in batches. Zero uploads, zero watermarks.",
     h1: "Convert HEIC to JPG Online Free",
@@ -73,9 +73,9 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "HEIC Converter",
     parentHref: "/heic-converter",
     title: "HEIC to PNG Converter",
-    metaTitle: "HEIC to PNG Converter Online Free (Lossless, No Upload) | PurePixelKit",
+    metaTitle: "HEIC to PNG Converter (Lossless) | PurePixelKit",
     metaDescription:
-      "Turn iPhone .HEIC photos into lossless PNG images inside your browser without quality loss or cloud uploads.",
+      "Turn Apple iPhone .HEIC photos into uncompressed lossless PNG images locally in your browser with batch ZIP export and zero uploads.",
     h1: "Convert HEIC to PNG Losslessly",
     subtitle:
       "Export crisp uncompressed PNG copies from Apple HEIC and HEIF images directly on your own device.",
@@ -100,7 +100,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "HEIC Converter",
     parentHref: "/heic-converter",
     title: "HEIC to WebP Converter",
-    metaTitle: "HEIC to WebP Converter Online Free (Smaller Web Images) | PurePixelKit",
+    metaTitle: "HEIC to WebP Converter Free | PurePixelKit",
     metaDescription:
       "Convert iPhone .HEIC photos straight to lightweight SEO-friendly WebP format inside your browser without uploading files.",
     h1: "Convert HEIC to WebP for Fast Web Pages",
@@ -126,7 +126,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "PDF Toolkit",
     parentHref: "/pdf-tools",
     title: "JPG to PDF Converter",
-    metaTitle: "JPG to PDF Converter Online Free (Private, Zero Upload) | PurePixelKit",
+    metaTitle: "JPG to PDF Converter (No Upload) | PurePixelKit",
     metaDescription:
       "Combine one or many JPG/JPEG photos into a clean A4, US Letter, or full-bleed PDF privately in your browser without server uploads.",
     h1: "Convert JPG to PDF Privately",
@@ -153,9 +153,9 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "PDF Toolkit",
     parentHref: "/pdf-tools",
     title: "PNG to PDF Converter",
-    metaTitle: "PNG to PDF Converter Online Free (No Upload) | PurePixelKit",
+    metaTitle: "PNG to PDF Converter (No Upload) | PurePixelKit",
     metaDescription:
-      "Turn PNG screenshots, diagrams, and transparent graphics into an A4 or custom-fit PDF locally inside your browser.",
+      "Turn PNG screenshots, diagrams, and transparent graphics into an A4, US Letter, or custom-fit PDF privately inside your browser.",
     h1: "Convert PNG Screenshots & Graphics to PDF",
     subtitle:
       "Compile sharp PNG slides, invoices, and mockups into a single cleanly formatted PDF document with custom margins.",
@@ -179,9 +179,9 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "PDF Toolkit",
     parentHref: "/pdf-tools",
     title: "PDF to JPG Converter",
-    metaTitle: "PDF to JPG Converter Online Free (No Upload) | PurePixelKit",
+    metaTitle: "PDF to JPG Converter (No Upload) | PurePixelKit",
     metaDescription:
-      "Extract pages from any PDF file into lightweight JPG images locally inside your browser with batch ZIP download.",
+      "Extract pages from any PDF into lightweight JPG images locally inside your browser with custom page ranges and one-click ZIP download.",
     h1: "Convert PDF Pages to JPG Offline",
     subtitle:
       "Render every PDF page or custom page ranges (e.g. 1-3, 5) into lightweight JPG photos inside your browser tab.",
@@ -206,9 +206,9 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "PDF Toolkit",
     parentHref: "/pdf-tools",
     title: "PDF to PNG Converter",
-    metaTitle: "PDF to PNG Converter Online Free (Sharp Text, No Upload) | PurePixelKit",
+    metaTitle: "PDF to PNG Converter (Sharp Text) | PurePixelKit",
     metaDescription:
-      "Convert PDF pages into crisp lossless PNG images up to 3x resolution inside your browser with zero file uploads.",
+      "Convert PDF pages into crisp lossless PNG images up to 3x resolution inside your browser with custom page ranges and zero server uploads.",
     h1: "Convert PDF Pages to High-Res PNG",
     subtitle:
       "Turn contracts, charts, and presentation slides inside any PDF into razor-sharp PNG images locally.",
@@ -232,9 +232,9 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "PDF Toolkit",
     parentHref: "/pdf-tools",
     title: "Merge PDF Files Online",
-    metaTitle: "Merge PDF Files Online Free (Private, Zero Upload) | PurePixelKit",
+    metaTitle: "Merge PDFs Online Free (No Upload) | PurePixelKit",
     metaDescription:
-      "Combine multiple PDF documents into one ordered PDF directly inside your browser without uploading sensitive contracts.",
+      "Combine multiple PDF contracts, forms, and scans into one ordered PDF privately in your browser without uploading sensitive files online.",
     h1: "Merge Multiple PDFs Privately in Browser",
     subtitle:
       "Join tax forms, invoices, resumes, and scanned agreements cleanly into one PDF — zero bytes ever leave your computer.",
@@ -258,9 +258,9 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "PDF Toolkit",
     parentHref: "/pdf-tools",
     title: "Split PDF Pages Online",
-    metaTitle: "Split PDF Online Free — Extract Pages or Burst ZIP | PurePixelKit",
+    metaTitle: "Split PDF Pages Free (Range or ZIP) | PurePixelKit",
     metaDescription:
-      "Extract selected page ranges (e.g. 1-4) from a PDF or split every page into separate PDF files in one ZIP locally.",
+      "Extract selected page ranges (e.g. 1-4) from any PDF or split every page into individual PDF files inside one ZIP archive offline.",
     h1: "Split & Extract PDF Pages Offline",
     subtitle:
       "Pull out individual chapters, invoices, or signature pages from any PDF in seconds without server uploads.",
@@ -284,7 +284,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "Blur & Watermark",
     parentHref: "/redact-watermark",
     title: "Blur or Pixelate Part of Image",
-    metaTitle: "Blur or Pixelate Part of Image Online (No Upload) | PurePixelKit",
+    metaTitle: "Blur or Pixelate Part of Image | PurePixelKit",
     metaDescription:
       "Drag boxes over faces, license plates, phone numbers, or credit cards to irreversibly pixelate, blur, or blackout areas offline.",
     h1: "Blur or Pixelate Sensitive Parts of an Image",
@@ -310,7 +310,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "Blur & Watermark",
     parentHref: "/redact-watermark",
     title: "Add Watermark to Photo",
-    metaTitle: "Add Custom Watermark to Photo Online Free (No Upload) | PurePixelKit",
+    metaTitle: "Add Watermark to Photo Free | PurePixelKit",
     metaDescription:
       "Stamp diagonal tiled text, copyright notices, or corner brand watermarks onto product photos and drafts inside your browser.",
     h1: "Add Text Watermark to Photos Locally",
@@ -336,7 +336,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "Screenshot Beautifier",
     parentHref: "/screenshot-beautifier",
     title: "Pretty Screenshot & Mockup Generator",
-    metaTitle: "Pretty Screenshot Generator — Gradients & Mac Frames | PurePixelKit",
+    metaTitle: "Pretty Screenshot Mockup Maker | PurePixelKit",
     metaDescription:
       "Turn raw screenshots into polished X, LinkedIn, and Product Hunt graphics with gradient backdrops, macOS windows, and soft shadows.",
     h1: "Beautify Screenshots with Gradients & Frames",
@@ -361,7 +361,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "Crop, Grid & Ratio",
     parentHref: "/crop-split",
     title: "Crop Image Into Circle (PNG)",
-    metaTitle: "Crop Image Into Circle Online Free (Transparent PNG) | PurePixelKit",
+    metaTitle: "Crop Image Into Circle (PNG) | PurePixelKit",
     metaDescription:
       "Turn any square or portrait headshot into a transparent circular PNG avatar with optional border ring and pan/zoom controls.",
     h1: "Crop Image Into a Transparent Circle",
@@ -387,7 +387,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "Crop, Grid & Ratio",
     parentHref: "/crop-split",
     title: "Instagram Grid Splitter (3×3 / 3×1)",
-    metaTitle: "Instagram 3x3 Grid Photo Splitter Free (ZIP Download) | PurePixelKit",
+    metaTitle: "Instagram 3x3 Grid Splitter (ZIP) | PurePixelKit",
     metaDescription:
       "Slice one wide or square photo into 9, 6, or 3 seamless Instagram profile grid tiles with lossless PNG export and ZIP download.",
     h1: "Split Photos for Instagram Profile Grids",
@@ -413,7 +413,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "Crop, Grid & Ratio",
     parentHref: "/crop-split",
     title: "Aspect Ratio Calculator",
-    metaTitle: "Image & Video Aspect Ratio Calculator + CSS Snippet | PurePixelKit",
+    metaTitle: "Image Aspect Ratio Calculator + CSS | PurePixelKit",
     metaDescription:
       "Compute simplified pixel ratios (16:9, 4:5, 1.91:1), lock proportional resize widths/heights, and copy CSS aspect-ratio rules.",
     h1: "Image & Screen Aspect Ratio Calculator",
@@ -439,7 +439,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "SVG & Base64",
     parentHref: "/svg-base64",
     title: "SVG Optimizer & Cleaner",
-    metaTitle: "SVG Optimizer & Minifier Online Free (Client-Side) | PurePixelKit",
+    metaTitle: "SVG Optimizer & Minifier Free | PurePixelKit",
     metaDescription:
       "Shrink SVG icons and vector illustrations by removing comments, editor metadata, empty groups, and excessive decimal precision offline.",
     h1: "Optimize & Minify SVG Markup in Browser",
@@ -465,7 +465,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "SVG & Base64",
     parentHref: "/svg-base64",
     title: "Image to Base64 / Data URI",
-    metaTitle: "Image to Base64 & Data URI Converter (CSS/HTML Snippets) | PurePixelKit",
+    metaTitle: "Image to Base64 Data URI Tool | PurePixelKit",
     metaDescription:
       "Encode PNG, SVG, WebP, or JPG files to Base64 Data URIs, CSS background-image snippets, and decode Base64 strings back to images.",
     h1: "Convert Image to Base64 Data URI",
@@ -491,7 +491,7 @@ export const UTILITY_PAGES: UtilityPresetPage[] = [
     parentLabel: "AI Background Remover",
     parentHref: "/remove-background",
     title: "Remove Background Free HD",
-    metaTitle: "Remove Image Background Free HD (No Watermark, Browser AI) | PurePixelKit",
+    metaTitle: "Remove Background Free HD (AI) | PurePixelKit",
     metaDescription:
       "Erase backgrounds from products, portraits, and graphics in full HD inside your browser using local ONNX AI — no signup or watermark.",
     h1: "Remove Image Background Free in Full HD",

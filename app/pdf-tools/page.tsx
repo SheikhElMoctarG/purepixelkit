@@ -6,9 +6,9 @@ import { PdfWorkbench } from "@/components/PdfWorkbench";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Free PDF & Image Toolkit — JPG to PDF, PDF to PNG, Merge & Split | PurePixelKit",
+  title: "Free PDF Toolkit: JPG to PDF, Merge & Split | PurePixelKit",
   description:
-    "Combine images into a PDF, render PDF pages to PNG or JPG, and merge or split PDFs 100% locally in your browser with zero server uploads.",
+    "Combine images into a PDF, render PDF pages to PNG or JPG, and merge or split sensitive PDFs 100% locally in your browser with zero uploads.",
   alternates: { canonical: "/pdf-tools" },
 };
 

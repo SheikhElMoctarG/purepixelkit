@@ -5,7 +5,7 @@ import { FaviconWorkbench } from "@/components/FaviconWorkbench";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Free Favicon & Web App Icon Pack Generator (.ICO + PNG) | PurePixelKit",
+  title: "Free Favicon & ICO Pack Generator | PurePixelKit",
   description:
     "Create multi-resolution favicon.ico (16/32/48px), Apple Touch 180px, Android 192 & 512px icons, and site.webmanifest in one ZIP locally.",
   alternates: { canonical: "/favicon-generator" },

@@ -5,7 +5,7 @@ import { QrWorkbench } from "@/components/QrWorkbench";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Free QR Code Generator (SVG & High-Res PNG, No Expiry) | PurePixelKit",
+  title: "Free QR Code Generator (SVG & PNG) | PurePixelKit",
   description:
     "Create permanent static QR codes for websites, Wi-Fi networks, and email links with custom colors, live contrast check, SVG & PNG downloads.",
   alternates: { canonical: "/qr-code" },

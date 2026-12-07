@@ -6,7 +6,7 @@ import { HeicWorkbench } from "@/components/HeicWorkbench";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "HEIC to JPG & PNG Converter Online Free (No Upload) | PurePixelKit",
+  title: "HEIC to JPG & PNG Converter Free (No Upload) | PurePixelKit",
   description:
     "Convert iPhone .HEIC and .HEIF photos to JPG, PNG, or WebP in batches 100% locally inside your browser. Zero uploads, zero watermarks.",
   alternates: { canonical: "/heic-converter" },

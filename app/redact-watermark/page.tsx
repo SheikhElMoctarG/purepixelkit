@@ -6,9 +6,9 @@ import { RedactWatermarkWorkbench } from "@/components/RedactWatermarkWorkbench"
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Blur, Pixelate & Add Watermark to Photos Online (No Upload) | PurePixelKit",
+  title: "Blur, Redact & Watermark Photos Free | PurePixelKit",
   description:
-    "Hide sensitive faces, license plates, or card numbers with irreversible pixelation, blur, or blackout and stamp custom watermarks offline in your browser.",
+    "Hide sensitive faces, plates, or card numbers with irreversible pixelation, blur, or blackout and stamp custom watermarks offline in browser.",
   alternates: { canonical: "/redact-watermark" },
 };
 

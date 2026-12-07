@@ -1,7 +1,7 @@
 export const SITE_NAME = "PurePixelKit";
-export const SITE_TAGLINE = "Fast, Private Browser-Based Image & Media Tools";
+export const SITE_TAGLINE = "Free Image, HEIC, PDF & AI Browser Tools";
 export const SITE_DESCRIPTION =
-  "Compress images to exact KB limits, convert WebP/PNG/JPG/AVIF/SVG, resize for YouTube, Instagram, Shopify & passports, strip EXIF metadata, and generate favicons & QR codes — 100% locally in your browser.";
+  "Compress images to exact KB, convert HEIC/WebP/PNG/JPG, edit PDFs, remove backgrounds HD, and frame screenshots — 100% locally in your browser.";
 
 export function getSiteUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) {

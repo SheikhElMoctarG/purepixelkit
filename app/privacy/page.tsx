@@ -3,8 +3,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${SITE_NAME}`,
-  description: `How ${SITE_NAME} handles files, local storage theme preferences, and browser-only image processing.`,
+  title: `Privacy Policy — Zero Upload Guarantee | ${SITE_NAME}`,
+  description: `Read how ${SITE_NAME} processes images, HEIC photos, and PDFs strictly inside browser memory without uploading user files or saving EXIF data.`,
   alternates: { canonical: "/privacy" },
 };
 

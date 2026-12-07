@@ -5,7 +5,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Image Color Palette Extractor & WCAG Contrast Checker | PurePixelKit",
+  title: "Palette Extractor & WCAG Contrast Tool | PurePixelKit",
   description:
     "Extract dominant HEX, RGB & HSL color swatches from any photo and verify WCAG 2.1 AA/AAA text contrast ratios instantly in your browser.",
   alternates: { canonical: "/color-tools" },

@@ -68,6 +68,7 @@ export { UTILITY_PAGES, type UtilityPresetPage };
 export interface EditorialGuide {
   slug: string;
   title: string;
+  metaTitle?: string;
   metaDescription: string;
   category: string;
   readTime: string;
@@ -129,7 +130,7 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-50kb",
     title: "Compress Image to 50KB",
-    metaTitle: "Compress Image to 50KB Online Free — Exact KB Reducer | PurePixelKit",
+    metaTitle: "Compress Image to 50KB Free | PurePixelKit",
     metaDescription:
       "Reduce JPG, PNG, and WebP images to 50KB or less instantly in your browser. Ideal for job portals, passport forms, and fast web thumbnails.",
     h1: "Compress Image to 50KB",
@@ -165,7 +166,7 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-100kb",
     title: "Compress Image to 100KB",
-    metaTitle: "Compress Image to 100KB Online Free (Private & Exact) | PurePixelKit",
+    metaTitle: "Compress Image to 100KB Free | PurePixelKit",
     metaDescription:
       "Shrink large smartphone or DSLR photos to 100KB cleanly without losing clarity. 100% browser-based optimizer for web SEO and portals.",
     h1: "Compress Image to 100KB",
@@ -201,7 +202,7 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-150kb",
     title: "Compress Image to 150KB",
-    metaTitle: "Compress Image to 150KB Free — Local Browser Optimizer | PurePixelKit",
+    metaTitle: "Compress Image to 150KB Free | PurePixelKit",
     metaDescription:
       "Optimize product photos and article banners under 150KB directly in your browser with interactive before/after quality comparison.",
     h1: "Compress Image to 150KB",
@@ -232,7 +233,7 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-200kb",
     title: "Compress Image to 200KB",
-    metaTitle: "Compress Image to 200KB Online Free (Batch + ZIP) | PurePixelKit",
+    metaTitle: "Compress Image to 200KB Free | PurePixelKit",
     metaDescription:
       "Reduce heavy multi-megabyte photos to under 200KB with live before-and-after inspection. Fast, private, zero watermarks.",
     h1: "Compress Image to 200KB",
@@ -263,7 +264,7 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-300kb",
     title: "Compress Image to 300KB",
-    metaTitle: "Compress Image to 300KB Online Free — Private Tool | PurePixelKit",
+    metaTitle: "Compress Image to 300KB Free | PurePixelKit",
     metaDescription:
       "Compress large JPG, PNG, and WebP photos under 300KB for high-res web publishing and fast document uploads without cloud storage.",
     h1: "Compress Image to 300KB",
@@ -294,9 +295,9 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-500kb",
     title: "Compress Image to 500KB",
-    metaTitle: "Compress Image to 500KB Online Free (High Detail) | PurePixelKit",
+    metaTitle: "Compress Image to 500KB Free | PurePixelKit",
     metaDescription:
-      "Optimize large photography and product shots under 500KB locally in your browser with zero quality compromise.",
+      "Optimize large photography and e-commerce shots strictly under 500KB locally inside your browser with crisp detail and zero watermarks.",
     h1: "Compress Image to 500KB",
     subtitle:
       "Ideal for photographers, print previews, and marketplaces that cap uploads at 500KB—preserve razor-sharp textures locally.",
@@ -325,9 +326,9 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-image-to-1mb",
     title: "Compress Image to 1MB",
-    metaTitle: "Compress Image to 1MB Online Free — Fast Batch Optimizer | PurePixelKit",
+    metaTitle: "Compress Image to 1MB Free | PurePixelKit",
     metaDescription:
-      "Shrink oversized 8MB–20MB DSLR and iPhone photos cleanly below 1MB right inside your browser.",
+      "Shrink oversized 8MB–20MB DSLR and iPhone camera photos cleanly below 1MB right inside your browser with batch ZIP export and zero uploads.",
     h1: "Compress Image to 1MB",
     subtitle:
       "Cut giant 10MB+ raw exports down under 1MB for client approvals, cloud forms, and email campaigns without sacrificing detail.",
@@ -356,9 +357,9 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-jpeg-to-50kb",
     title: "Compress JPEG to 50KB",
-    metaTitle: "Compress JPEG to 50KB Free Online — Exact JPG Shrinker | PurePixelKit",
+    metaTitle: "Compress JPEG to 50KB Free | PurePixelKit",
     metaDescription:
-      "Reduce JPG/JPEG file size to under 50KB quickly in your browser for passport, visa, and job portal forms.",
+      "Reduce JPG and JPEG file size strictly under 50KB quickly inside your browser for passport, visa, university, and job portal forms.",
     h1: "Compress JPEG to 50KB",
     subtitle:
       "Dedicated JPEG compression tuned to keep faces, signatures, and documents readable strictly under 50KB.",
@@ -387,9 +388,9 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-jpeg-to-100kb",
     title: "Compress JPEG to 100KB",
-    metaTitle: "Compress JPEG to 100KB Online Free — Fast JPG Optimizer | PurePixelKit",
+    metaTitle: "Compress JPEG to 100KB Free | PurePixelKit",
     metaDescription:
-      "Shrink any JPG photo under 100KB locally with binary-search quality tuning and interactive visual comparison.",
+      "Shrink any JPG photo cleanly under 100KB locally in your browser with binary-search quality tuning and interactive visual comparison.",
     h1: "Compress JPEG to 100KB",
     subtitle:
       "Preserve crisp JPEG detail for web articles, forms, and online directories while keeping every output strictly below 100KB.",
@@ -418,9 +419,9 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-png-to-100kb",
     title: "Compress PNG to 100KB",
-    metaTitle: "Compress PNG to 100KB Free Online — Transparent & Crisp | PurePixelKit",
+    metaTitle: "Compress PNG to 100KB Free | PurePixelKit",
     metaDescription:
-      "Reduce PNG size toward 100KB inside your browser, or switch effortlessly to transparent WebP for massive byte savings.",
+      "Reduce PNG image size toward 100KB privately in your browser while preserving transparency, or convert cleanly to lightweight WebP.",
     h1: "Compress PNG to 100KB",
     subtitle:
       "Smart PNG optimization that respects alpha transparency and automatically adjusts dimensions when lossless PNG data exceeds 100KB.",
@@ -449,7 +450,7 @@ export const COMPRESS_PAGES: CompressPresetPage[] = [
     kind: "compress",
     slug: "compress-photo-for-government-portal",
     title: "Compress Photo for Government Portal",
-    metaTitle: "Compress Photo for Government & Visa Portals (20KB–50KB) | PurePixelKit",
+    metaTitle: "Compress ID Photo for Portals (20–50KB) | PurePixelKit",
     metaDescription:
       "Prepare private ID, passport, and visa application photos under strict KB limits without ever uploading sensitive documents to third-party servers.",
     h1: "Compress Photo for Government Portal",
@@ -483,7 +484,7 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "webp-to-png",
     title: "WebP to PNG Converter",
-    metaTitle: "WebP to PNG Converter Online Free — Transparent & Lossless | PurePixelKit",
+    metaTitle: "WebP to PNG Converter (Transparent) | PurePixelKit",
     metaDescription:
       "Convert WebP images to lossless PNG with full alpha transparency preserved. Batch convert inside your browser with instant ZIP download.",
     h1: "Convert WebP to PNG",
@@ -515,9 +516,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "webp-to-jpg",
     title: "WebP to JPG Converter",
-    metaTitle: "WebP to JPG Converter Free Online — High Quality & Fast | PurePixelKit",
+    metaTitle: "WebP to JPG Converter Online Free | PurePixelKit",
     metaDescription:
-      "Convert WebP files to standard JPG/JPEG right inside your browser for Word, Photoshop, email, and legacy upload forms.",
+      "Convert WebP images to universal JPG/JPEG inside your browser for Word, Photoshop, email, and upload forms with batch ZIP downloads.",
     h1: "Convert WebP to JPG",
     subtitle:
       "Make any WebP image work everywhere—export crisp `.jpg` files with adjustable quality and custom background fill for transparent areas.",
@@ -542,9 +543,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "png-to-jpg",
     title: "PNG to JPG Converter",
-    metaTitle: "PNG to JPG Converter Free — Shrink Heavy PNG Screenshots | PurePixelKit",
+    metaTitle: "PNG to JPG Converter Online Free | PurePixelKit",
     metaDescription:
-      "Convert large PNG images into lightweight JPG files locally in your browser with customizable background fill color.",
+      "Convert large PNG images into lightweight JPG files locally in your browser with customizable solid background fill color and batch ZIP.",
     h1: "Convert PNG to JPG",
     subtitle:
       "Dramatically reduce heavy PNG screenshot and photo file sizes by converting to standard JPEG with selectable background color.",
@@ -569,9 +570,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "jpg-to-png",
     title: "JPG to PNG Converter",
-    metaTitle: "JPG to PNG Converter Free Online — Lossless Export | PurePixelKit",
+    metaTitle: "JPG to PNG Converter (Lossless) | PurePixelKit",
     metaDescription:
-      "Convert JPG/JPEG photos to lossless PNG inside your browser for editing, archiving, and graphic workflows.",
+      "Convert JPG and JPEG photos to lossless PNG inside your browser for clean graphic editing, archiving, and slide workflows with zero uploads.",
     h1: "Convert JPG to PNG",
     subtitle:
       "Turn JPEG photographs into uncompressed-artifact-free PNG files ready for design software, presentations, and clean archival.",
@@ -596,9 +597,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "jpg-to-webp",
     title: "JPG to WebP Converter",
-    metaTitle: "JPG to WebP Converter Free — Boost Google Core Web Vitals | PurePixelKit",
+    metaTitle: "JPG to WebP Converter Online Free | PurePixelKit",
     metaDescription:
-      "Convert JPEG photos to next-gen WebP format locally in your browser to slash page weight by 25%–45% for SEO.",
+      "Convert JPEG photos to next-gen WebP locally in your browser to slash image weight by 25%–45% and speed up Core Web Vitals for Google SEO.",
     h1: "Convert JPG to WebP",
     subtitle:
       "Upgrade legacy `.jpg` website photos to modern `.webp` for faster Largest Contentful Paint (LCP) and higher Google PageSpeed scores.",
@@ -623,9 +624,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "png-to-webp",
     title: "PNG to WebP Converter",
-    metaTitle: "PNG to WebP Converter Free — Transparent & 70% Smaller | PurePixelKit",
+    metaTitle: "PNG to WebP Converter (Transparent) | PurePixelKit",
     metaDescription:
-      "Convert transparent PNG graphics and screenshots to ultra-light WebP while preserving alpha transparency.",
+      "Convert transparent PNG graphics and screenshots to ultra-light WebP locally inside your browser while preserving crisp alpha edges.",
     h1: "Convert PNG to WebP",
     subtitle:
       "Keep crisp transparent backgrounds on logos, product cutouts, and UI screenshots while shrinking file sizes dramatically for the web.",
@@ -650,9 +651,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "avif-to-png",
     title: "AVIF to PNG Converter",
-    metaTitle: "AVIF to PNG Converter Free Online — Local Browser Tool | PurePixelKit",
+    metaTitle: "AVIF to PNG Converter (Lossless) | PurePixelKit",
     metaDescription:
-      "Convert `.avif` images from modern websites into standard lossless `.png` files locally with zero uploads.",
+      "Convert `.avif` downloads from modern websites into standard lossless `.png` files locally inside your browser with batch ZIP export.",
     h1: "Convert AVIF to PNG",
     subtitle:
       "Open and convert modern `.avif` files to standard lossless PNG for seamless editing in Photoshop, Figma, Canva, or Office.",
@@ -677,9 +678,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "avif-to-jpg",
     title: "AVIF to JPG Converter",
-    metaTitle: "AVIF to JPG Converter Free Online — Fast & Private | PurePixelKit",
+    metaTitle: "AVIF to JPG Converter Online Free | PurePixelKit",
     metaDescription:
-      "Convert AVIF images to classic JPEG (.jpg) locally in Chrome, Edge, Firefox, or Safari without uploading files.",
+      "Convert next-gen AVIF images to classic JPEG (.jpg) locally in Chrome, Edge, Firefox, or Safari without uploading personal files.",
     h1: "Convert AVIF to JPG",
     subtitle:
       "Convert next-gen `.avif` downloads into standard `.jpg` files in seconds for effortless sharing, printing, and CMS uploads.",
@@ -704,9 +705,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "svg-to-png",
     title: "SVG to PNG Converter",
-    metaTitle: "SVG to PNG Converter Free — Export High-DPI 1x to 4x PNG | PurePixelKit",
+    metaTitle: "SVG to PNG Converter (1x–4x HiDPI) | PurePixelKit",
     metaDescription:
-      "Rasterize vector SVG logos and icons into sharp high-DPI transparent PNGs at 1x, 2x, 3x, or 4x scale inside your browser.",
+      "Rasterize vector SVG logos and icons into sharp high-DPI transparent PNGs at 1x, 2x, 3x, or 4x scale locally inside your browser.",
     h1: "Convert SVG to PNG",
     subtitle:
       "Render crisp, razor-sharp transparent PNGs from any vector `.svg` file at 1x, 2x, 3x, or 4x resolution for social media, docs, and decks.",
@@ -731,9 +732,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "svg-to-jpg",
     title: "SVG to JPG Converter",
-    metaTitle: "SVG to JPG Converter Free — Custom Background & HiDPI | PurePixelKit",
+    metaTitle: "SVG to JPG Converter (HiDPI Scale) | PurePixelKit",
     metaDescription:
-      "Convert vector SVG files into clean high-resolution JPG images with customizable background color right in your browser.",
+      "Convert vector SVG files into crisp high-resolution JPG images with customizable background color and 1x–4x scaling in your browser.",
     h1: "Convert SVG to JPG",
     subtitle:
       "Export vector SVG illustrations to standard JPG images with clean background fill and scalable 1x–4x sharpness.",
@@ -758,9 +759,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "svg-to-webp",
     title: "SVG to WebP Converter",
-    metaTitle: "SVG to WebP Converter Free — Lightweight HiDPI Graphics | PurePixelKit",
+    metaTitle: "SVG to WebP Converter (HiDPI Scale) | PurePixelKit",
     metaDescription:
-      "Convert complex SVG illustrations to lightweight WebP images with transparent backgrounds preserved.",
+      "Convert complex SVG illustrations to lightweight transparent WebP images at 1x–4x resolution locally inside your browser.",
     h1: "Convert SVG to WebP",
     subtitle:
       "Turn heavy multi-path SVG illustrations into fast, lightweight WebP graphics with full alpha transparency.",
@@ -785,9 +786,9 @@ export const CONVERT_PAGES: ConvertPresetPage[] = [
     kind: "convert",
     slug: "bmp-to-png",
     title: "BMP to PNG Converter",
-    metaTitle: "BMP to PNG Converter Free Online — Lossless Compression | PurePixelKit",
+    metaTitle: "BMP to PNG Converter (Lossless) | PurePixelKit",
     metaDescription:
-      "Convert uncompressed Windows BMP bitmaps into compact lossless PNG files instantly in your browser.",
+      "Convert uncompressed Windows BMP bitmaps into compact lossless PNG files instantly inside your browser with batch ZIP downloads.",
     h1: "Convert BMP to PNG",
     subtitle:
       "Shrink massive uncompressed `.bmp` bitmaps by 70%–90% into standard lossless PNG without losing a single pixel of detail.",
@@ -815,9 +816,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-youtube-thumbnail",
     title: "Resize Image for YouTube Thumbnail",
-    metaTitle: "YouTube Thumbnail Resizer (1280×720) — Free Online Tool | PurePixelKit",
+    metaTitle: "YouTube Thumbnail Resizer (1280×720) | PurePixelKit",
     metaDescription:
-      "Resize and crop any image to the official 1280×720 (16:9) YouTube thumbnail size locally in your browser under 2MB.",
+      "Resize and crop any image to the official 1280×720 (16:9) YouTube thumbnail specification locally inside your browser under 2MB.",
     h1: "Resize Image for YouTube Thumbnail (1280×720)",
     subtitle:
       "Instant 16:9 YouTube thumbnail sizing with smart center crop or fit padding, crisp WebP/JPG export, and automatic size under YouTube's 2MB limit.",
@@ -851,9 +852,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-youtube-banner",
     title: "Resize Image for YouTube Channel Banner",
-    metaTitle: "YouTube Banner Resizer (2560×1440) Free Online | PurePixelKit",
+    metaTitle: "YouTube Banner Resizer (2560×1440) | PurePixelKit",
     metaDescription:
-      "Resize channel art cleanly to 2560×1440 px for YouTube TV, desktop, and mobile headers without server uploads.",
+      "Resize channel art cleanly to 2560×1440 px for YouTube TV, desktop, and mobile headers inside your browser without server uploads.",
     h1: "Resize Image for YouTube Channel Banner (2560×1440)",
     subtitle:
       "Export exact 2560×1440 channel banner artwork optimized for TV, desktop, and mobile safe-area viewing.",
@@ -911,9 +912,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-instagram-story",
     title: "Resize Image for Instagram Story & Reels",
-    metaTitle: "Instagram Story & Reels Resizer (1080×1920) Free | PurePixelKit",
+    metaTitle: "Instagram Story Resizer (1080×1920) | PurePixelKit",
     metaDescription:
-      "Convert landscape or square photos to vertical 1080×1920 (9:16) for Instagram Stories, Reels covers, and TikTok.",
+      "Convert landscape or square photos into vertical 1080×1920 (9:16) images for Instagram Stories, Reels covers, and TikTok cleanly offline.",
     h1: "Resize Image for Instagram Story & Reels (1080×1920)",
     subtitle:
       "Format vertical 9:16 assets in 1080×1920 px using smart crop or clean colored padding so your entire photo stays visible.",
@@ -941,9 +942,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-linkedin-banner",
     title: "Resize Image for LinkedIn Banner",
-    metaTitle: "LinkedIn Profile Banner Resizer (1584×396) Free | PurePixelKit",
+    metaTitle: "LinkedIn Banner Resizer (1584×396) | PurePixelKit",
     metaDescription:
-      "Resize your LinkedIn background header to the exact 1584×396 pixel specification locally in your browser.",
+      "Resize your LinkedIn background cover to the exact 1584×396 pixel specification locally inside your browser with crisp PNG export.",
     h1: "Resize Image for LinkedIn Banner (1584×396)",
     subtitle:
       "Create crisp 4:1 LinkedIn profile cover banners at exact 1584×396 px dimensions without pixelation or distortion.",
@@ -973,7 +974,7 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     title: "Resize Image for LinkedIn Post",
     metaTitle: "LinkedIn Post Image Resizer (1200×627) Free | PurePixelKit",
     metaDescription:
-      "Resize blog cards and link preview graphics to LinkedIn's 1200×627 feed standard in seconds.",
+      "Resize blog cards, article covers, and link preview graphics to LinkedIn's crisp 1200×627 feed standard locally inside your browser.",
     h1: "Resize Image for LinkedIn Post (1200×627)",
     subtitle:
       "Format crisp 1200×627 landscape visuals for LinkedIn feed posts, article covers, and shared link previews.",
@@ -1001,9 +1002,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-twitter-header",
     title: "Resize Image for X / Twitter Header",
-    metaTitle: "X / Twitter Header Banner Resizer (1500×500) Free | PurePixelKit",
+    metaTitle: "X / Twitter Header Resizer (1500×500) | PurePixelKit",
     metaDescription:
-      "Resize cover photos to X (Twitter) header dimensions 1500×500 px locally in your browser.",
+      "Resize cover banners to X (Twitter) header dimensions 1500×500 pixels locally inside your browser with smart crop and zero uploads.",
     h1: "Resize Image for X / Twitter Header (1500×500)",
     subtitle:
       "Cleanly format 3:1 cover banners at 1500×500 pixels so your header looks sharp across desktop and mobile apps.",
@@ -1031,9 +1032,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-facebook-cover",
     title: "Resize Image for Facebook Cover",
-    metaTitle: "Facebook Cover Photo Resizer (851×315) Free Online | PurePixelKit",
+    metaTitle: "Facebook Cover Resizer (851×315) | PurePixelKit",
     metaDescription:
-      "Resize profile and page cover photos to Facebook's sharp 851×315 pixel desktop and mobile proportions.",
+      "Resize profile and page cover photos to Facebook's sharp 851×315 pixel desktop and mobile proportions cleanly inside your browser.",
     h1: "Resize Image for Facebook Cover (851×315)",
     subtitle:
       "Export crisp Facebook Page and profile cover headers at 851×315 px—or scale up 2× cleanly for high-DPI screens.",
@@ -1061,7 +1062,7 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-shopify-product",
     title: "Resize Image for Shopify Product",
-    metaTitle: "Shopify Product Image Resizer (2048×2048 Square) | PurePixelKit",
+    metaTitle: "Shopify Image Resizer (2048×2048) | PurePixelKit",
     metaDescription:
       "Batch resize product photography to Shopify's recommended 2048×2048 square zoom size and convert to WebP/JPG for store speed.",
     h1: "Resize Image for Shopify Product (2048×2048)",
@@ -1091,9 +1092,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-amazon-product",
     title: "Resize Image for Amazon Product",
-    metaTitle: "Amazon Product Listing Resizer (1600×1600 White BG) | PurePixelKit",
+    metaTitle: "Amazon Product Resizer (1600×1600) | PurePixelKit",
     metaDescription:
-      "Prepare crisp 1600×1600 Amazon product listing images on pure white #FFFFFF background without cloud uploads.",
+      "Prepare crisp 1600×1600 Amazon product listing images on pure white #FFFFFF background locally in your browser without cloud uploads.",
     h1: "Resize Image for Amazon Product (1600×1600)",
     subtitle:
       "Meet Amazon zoom eligibility (1600px+ on longest side) cleanly on pure `#FFFFFF` white padding.",
@@ -1121,9 +1122,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-etsy-listing",
     title: "Resize Image for Etsy Listing",
-    metaTitle: "Etsy Listing Photo Resizer (2000×2000 & 4:3) Free | PurePixelKit",
+    metaTitle: "Etsy Listing Resizer (2000×2000) | PurePixelKit",
     metaDescription:
-      "Resize handmade product photos to Etsy's recommended 2000px+ sharp gallery spec directly inside your browser.",
+      "Resize handmade product photos to Etsy's recommended 2000px+ sharp gallery specification directly inside your browser with batch ZIP.",
     h1: "Resize Image for Etsy Listing (2000×2000)",
     subtitle:
       "Ensure Etsy shop thumbnails never look soft or cropped awkwardly—export sharp 2000px sRGB images locally.",
@@ -1153,7 +1154,7 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     title: "Resize Image for Open Graph (OG SEO)",
     metaTitle: "Open Graph OG Image Resizer (1200×630) Free | PurePixelKit",
     metaDescription:
-      "Generate exact 1200×630 Open Graph preview images for websites, Next.js apps, Slack, Discord, and LinkedIn shares.",
+      "Generate exact 1200×630 Open Graph preview images for websites, Next.js apps, Slack, Discord, and LinkedIn shares locally in browser.",
     h1: "Resize Image for Open Graph Social Card (1200×630)",
     subtitle:
       "The universal 1.91:1 social preview standard across Google Discover, LinkedIn, Slack, Discord, Facebook, and iMessage.",
@@ -1181,7 +1182,7 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-passport-photo",
     title: "Resize Image for US Passport Photo (2×2 in)",
-    metaTitle: "US Passport Photo Resizer (600×600 px at 300 DPI) | PurePixelKit",
+    metaTitle: "US Passport Resizer (600×600 px) | PurePixelKit",
     metaDescription:
       "Privately resize a headshot to exact 600×600 pixels (2×2 inches at 300 DPI) for US passport & visa portals—100% locally in browser.",
     h1: "Resize Image for Passport Photo (600×600 px)",
@@ -1211,9 +1212,9 @@ export const RESIZE_PAGES: ResizePresetPage[] = [
     kind: "resize",
     slug: "resize-for-discord-icon",
     title: "Resize Image for Discord Server Icon",
-    metaTitle: "Discord Server Icon & Avatar Resizer (512×512) Free | PurePixelKit",
+    metaTitle: "Discord Icon Resizer (512×512) | PurePixelKit",
     metaDescription:
-      "Resize community logos and avatars to Discord's 512×512 pixel spec with crisp transparent PNG or WebP export.",
+      "Resize community logos and avatars to Discord's 512×512 pixel specification with crisp transparent PNG or lightweight WebP export.",
     h1: "Resize Image for Discord Server Icon (512×512)",
     subtitle:
       "Export crisp 512×512 PNG/WebP server icons, profile avatars, and community badges cleanly in seconds.",
@@ -1254,6 +1255,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: "how-to-optimize-images-for-core-web-vitals",
     title: "How to Optimize Images for Google Core Web Vitals (LCP & CLS) in 2026",
+    metaTitle: "Optimize Images for Core Web Vitals (2026)",
     metaDescription:
       "A practical developer & SEO checklist for compressing hero images, choosing WebP/AVIF, setting width/height attributes, and passing Core Web Vitals.",
     category: "Web Performance & SEO",
@@ -1299,8 +1301,9 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: "webp-vs-avif-vs-jpg-which-format-wins-in-2026",
     title: "WebP vs AVIF vs JPG vs PNG: Which Image Format Wins in 2026?",
+    metaTitle: "WebP vs AVIF vs JPG vs PNG (2026 Guide)",
     metaDescription:
-      "Compare file size, transparency, browser support, and real-world SEO trade-offs between AVIF, WebP, JPEG, PNG, and SVG.",
+      "Compare file size savings, alpha transparency, browser compatibility, and real-world SEO trade-offs between AVIF, WebP, JPEG, PNG, and SVG.",
     category: "Image Formats",
     readTime: "5 min read",
     updatedAt: "2026-11-24",
@@ -1339,6 +1342,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: "complete-social-media-image-sizes-guide",
     title: "Complete Social Media & E-Commerce Image Sizes Reference (2026)",
+    metaTitle: "Social & Store Image Sizes Cheat Sheet (2026)",
     metaDescription:
       "Exact pixel dimensions and aspect ratios for YouTube thumbnails, Instagram posts/stories, LinkedIn banners, X headers, Shopify, and Open Graph cards.",
     category: "Social & E-Commerce",
@@ -1385,6 +1389,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: "how-to-remove-exif-metadata-for-privacy",
     title: "How to Remove EXIF Location & Camera Metadata Before Sharing Photos",
+    metaTitle: "Remove EXIF GPS Metadata Safely (Guide)",
     metaDescription:
       "Learn what hidden GPS, device serial, and timestamp data live inside smartphone JPEGs and how to scrub them 100% locally.",
     category: "Privacy & Security",
@@ -1424,6 +1429,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: "ecommerce-product-image-seo-checklist",
     title: "E-Commerce Product Image SEO Checklist for Shopify, Etsy & WooCommerce",
+    metaTitle: "E-Commerce Product Image SEO Checklist",
     metaDescription:
       "Optimize product filenames, alt text, square dimensions, and WebP compression to rank higher in Google Shopping and Image Search.",
     category: "E-Commerce SEO",
@@ -1458,6 +1464,7 @@ export const EDITORIAL_GUIDES: EditorialGuide[] = [
   {
     slug: "favicon-sizes-and-manifest-best-practices",
     title: "Modern Favicon Sizes & Web Manifest Setup Guide (2026)",
+    metaTitle: "Favicon Sizes & Web Manifest Guide (2026)",
     metaDescription:
       "Learn exactly which favicon.ico, PNG, Apple Touch Icon, and manifest sizes modern browsers and Google Search results expect.",
     category: "Web Development",

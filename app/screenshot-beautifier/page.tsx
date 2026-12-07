@@ -6,9 +6,9 @@ import { ScreenshotBeautifierWorkbench } from "@/components/ScreenshotBeautifier
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Free Screenshot Beautifier & Mockup Frame Generator | PurePixelKit",
+  title: "Screenshot Beautifier & Mockup Maker | PurePixelKit",
   description:
-    "Turn plain screenshots into polished social mockups with gradient backdrops, macOS window chrome, rounded corners, and soft shadows locally in your browser.",
+    "Turn raw screenshots into polished social mockups with gradient backdrops, macOS window chrome, rounded corners, and soft shadows offline.",
   alternates: { canonical: "/screenshot-beautifier" },
 };
 

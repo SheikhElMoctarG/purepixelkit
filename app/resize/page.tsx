@@ -7,9 +7,9 @@ import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 import { RESIZE_PAGES } from "@/lib/seo-catalog";
 
 export const metadata: Metadata = {
-  title: "Image Resizer & Cropper — Social, Shopify & Passport Presets | PurePixelKit",
+  title: "Free Image Resizer & Cropper (Social & Stores) | PurePixelKit",
   description:
-    "Resize and crop images to exact pixel dimensions for YouTube thumbnails, Instagram, LinkedIn, Shopify, Amazon, Open Graph, and US Passports locally.",
+    "Resize and crop photos to exact pixel sizes for YouTube thumbnails, Instagram, LinkedIn, Shopify, Amazon, Open Graph, and US Passports offline.",
   alternates: { canonical: "/resize" },
 };
 

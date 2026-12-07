@@ -4,9 +4,9 @@ import { ToolsDirectoryClient } from "@/components/ToolsDirectoryClient";
 import { ALL_PROGRAMMATIC_PAGES } from "@/lib/seo-catalog";
 
 export const metadata: Metadata = {
-  title: "All Free Browser Image & Media Tools (45+ Presets) | PurePixelKit",
+  title: "All 65+ Browser Image, HEIC & PDF Tools | PurePixelKit",
   description:
-    "Browse and search all PurePixelKit browser utilities: target-KB image compressors, WebP/PNG/JPG/AVIF/SVG converters, social & store resizers, EXIF scrubber, favicon & QR tools.",
+    "Browse all PurePixelKit browser utilities: target-KB compressors, HEIC/WebP/PNG converters, PDF toolkit, AI cutout, EXIF scrubber, and QR tools.",
   alternates: { canonical: "/tools" },
 };
 

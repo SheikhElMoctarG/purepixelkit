@@ -7,9 +7,9 @@ import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 import { COMPRESS_PAGES } from "@/lib/seo-catalog";
 
 export const metadata: Metadata = {
-  title: "Free Online Image Compressor (Exact KB & Quality Control) | PurePixelKit",
+  title: "Online Image Compressor (Exact KB & Quality) | PurePixelKit",
   description:
-    "Compress JPG, PNG, WebP, and AVIF images to an exact KB target (20KB, 50KB, 100KB, 200KB) or custom quality 100% locally in your browser.",
+    "Compress JPG, PNG, WebP, and AVIF images to exact KB caps (20KB, 50KB, 100KB, 200KB) or custom quality 100% locally inside your browser.",
   alternates: { canonical: "/compress" },
 };
 

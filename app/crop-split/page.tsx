@@ -6,9 +6,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Circle Cropper, Instagram Grid Splitter & Aspect Ratio Calculator | PurePixelKit",
+  title: "Circle Cropper, IG Grid & Ratio Tool | PurePixelKit",
   description:
-    "Crop avatars into transparent circles, split photos into 3x3 Instagram profile grids with ZIP download, and calculate exact CSS/pixel aspect ratios locally.",
+    "Crop avatars into transparent circles, split photos into 3x3 Instagram profile grids with ZIP export, and calculate CSS aspect ratios offline.",
   alternates: { canonical: "/crop-split" },
 };
 

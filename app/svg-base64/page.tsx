@@ -6,9 +6,9 @@ import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 import { SvgBase64Workbench } from "@/components/SvgBase64Workbench";
 
 export const metadata: Metadata = {
-  title: "SVG Optimizer & Image to Base64 Data URI Converter | PurePixelKit",
+  title: "SVG Optimizer & Image to Base64 Tool | PurePixelKit",
   description:
-    "Minify SVG markup by stripping comments and metadata, convert images into CSS/HTML Base64 Data URIs, and decode Base64 strings offline in your browser.",
+    "Minify SVG markup by stripping comments and metadata, encode images as CSS/HTML Base64 Data URIs, and decode Base64 strings offline in browser.",
   alternates: { canonical: "/svg-base64" },
 };
 

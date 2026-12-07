@@ -4,8 +4,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `About ${SITE_NAME} — Client-Side Image & Media Privacy`,
-  description: `Learn how ${SITE_NAME} processes every image locally in your browser without uploading files to remote servers.`,
+  title: `About ${SITE_NAME} — Browser Privacy & Tools`,
+  description: `Learn how ${SITE_NAME} processes images, HEIC photos, and PDFs 100% locally in your browser without uploading private files to remote servers.`,
   alternates: { canonical: "/about" },
 };
 

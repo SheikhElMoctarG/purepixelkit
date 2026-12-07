@@ -7,9 +7,9 @@ import { SoftwareAppJsonLd } from "@/components/SoftwareAppJsonLd";
 import { CONVERT_PAGES } from "@/lib/seo-catalog";
 
 export const metadata: Metadata = {
-  title: "Image Format Converter — WebP, PNG, JPG, AVIF & SVG | PurePixelKit",
+  title: "Image Format Converter — WebP, PNG, JPG & SVG | PurePixelKit",
   description:
-    "Convert WebP to PNG/JPG, PNG to JPG/WebP, AVIF to PNG, and rasterize SVG at 1x–4x resolution locally in your browser with batch ZIP download.",
+    "Convert WebP, PNG, JPG, AVIF, and SVG locally inside your browser with transparent alpha support, custom JPEG fills, and batch ZIP export.",
   alternates: { canonical: "/convert" },
 };
 
